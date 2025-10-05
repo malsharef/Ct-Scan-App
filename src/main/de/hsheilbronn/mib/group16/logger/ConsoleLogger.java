@@ -1,4 +1,4 @@
-package java.de.hsheilbronn.mib.group16.logger;
+package de.hsheilbronn.mib.group16.logger;
 
 /**
  * Class that enables printing Log Messages to the Console

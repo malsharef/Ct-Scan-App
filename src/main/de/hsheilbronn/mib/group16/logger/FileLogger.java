@@ -1,4 +1,4 @@
-package java.de.hsheilbronn.mib.group16.logger;
+package de.hsheilbronn.mib.group16.logger;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;

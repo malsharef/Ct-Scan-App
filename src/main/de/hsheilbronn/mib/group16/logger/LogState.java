@@ -1,4 +1,4 @@
-package java.de.hsheilbronn.mib.group16.logger;
+package de.hsheilbronn.mib.group16.logger;
 
 public enum LogState {
     ERROR,
