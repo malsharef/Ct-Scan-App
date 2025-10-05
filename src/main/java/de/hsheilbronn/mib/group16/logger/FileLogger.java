@@ -10,7 +10,7 @@ public class FileLogger extends Logger implements LogMessage {
 
 
     @Override
-    public void printLog(String log) {
+    public void printLog() {
     }
 
     @Override
