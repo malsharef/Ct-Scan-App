@@ -4,24 +4,40 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ *
+ *  Class that enables printing Log Messages into a file (log.txt)
+ *  Extends the Base Logger class and implements the LogMessage interface
+ */
 public class FileLogger extends Logger implements LogMessage {
     public static final String LOG_FILE = "log.txt";
     String fullLog;
 
-
+    /**
+     * Overridden method from LogMessage interface to write log to file as long as log isnt empty
+     * Starts a new line after writing
+     * Throws exception if an IOException occurs
+     */
     @Override
     public void printLog() {
+        if (fullLog == null || fullLog.isEmpty()) {
+            System.out.println("Log is empty");
+            return;
+        }
         try (BufferedWriter log = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
             log.write(fullLog);
             log.newLine();
-            System.out.println("Successful input.");
 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
-
         }
     }
-
+    /**
+     * Overridden method from the Base Logger class
+     * @param state enum that implies state of log message (WARN, INFO, ERROR)
+     * @param message message to be printed in log
+     * @return String of the full log
+     */
     @Override
     public String format(LogState state, String message) {
         fullLog = super.format(state, message);
