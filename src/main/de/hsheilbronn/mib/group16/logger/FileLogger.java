@@ -23,7 +23,7 @@ public class FileLogger extends Logger implements LogMessage {
         try (BufferedWriter log = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
             log.write(entry);
             log.newLine();
-            //System.out.println("Successful input.");
+            System.out.println("Successful input.");
 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
