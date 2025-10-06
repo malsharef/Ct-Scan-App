@@ -9,12 +9,7 @@ public class Logger {
         return (getDate() + " " + state + ": " + getClassPath() + ": " + message);
     }
 
-    /*
-    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    String timestamp = dateFormat.format(new Date());
-     */
 
-    //Klassenpfad;
     private static String getClassPath() {
         StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
         if (stackTrace.length > 3) {
