@@ -30,12 +30,9 @@ public class Logger {
         return time.format(formatter);
     }
 
-    public static void main(String[] args) {
-        // test functionality of getDate method
-        System.out.println(getDate());
+
     }
 
-}
 
 
 
