@@ -11,17 +11,8 @@ public class FileLogger extends Logger implements LogMessage {
 
     @Override
     public void printLog() {
-    }
-
-    @Override
-    public String format(LogState state, String message) {
-        fullLog = super.format(state, message);
-        return fullLog;
-    }
-
-    void addLogEntry(String entry) {
         try (BufferedWriter log = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
-            log.write(entry);
+            log.write(fullLog);
             log.newLine();
             System.out.println("Successful input.");
 
@@ -29,5 +20,11 @@ public class FileLogger extends Logger implements LogMessage {
             System.out.println("Error: " + e.getMessage());
 
         }
+    }
+
+    @Override
+    public String format(LogState state, String message) {
+        fullLog = super.format(state, message);
+        return fullLog;
     }
 }
