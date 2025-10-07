@@ -9,5 +9,10 @@ public class LoggerDemo {
 
         MyDemo demo = new MyDemo();
         demo.test();
+
+        LoggerFactory factory = LoggerFactory.getInstance();
+        factory.getLogger("console").printLog(LogState.INFO, "Hello World");
+
+
     }
 }

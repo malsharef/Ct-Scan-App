@@ -4,7 +4,6 @@ public class LoggerFactory {
     private static LoggerFactory instance;
 
     private static ConsoleLogger consoleLogger;
-    private static FileLogger fileLogger;
 
     private LoggerFactory() {
         // private Konstruktor -> Singleton
@@ -25,10 +24,7 @@ public class LoggerFactory {
                 }
                 return consoleLogger;
             case "file":
-                if (fileLogger == null) {
-                    fileLogger = new FileLogger();
-                }
-                return fileLogger;
+               return FileLogger.getFileLoggerInstance();
             default:
                 throw new IllegalArgumentException("Unknown logger name: " + loggerName);
         }
