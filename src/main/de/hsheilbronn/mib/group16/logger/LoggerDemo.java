@@ -5,5 +5,9 @@ public class LoggerDemo {
         LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Hello World");
         LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Hello World");
 
+        LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Hello World");
+
+        MyDemo demo = new MyDemo();
+        demo.test();
     }
 }
