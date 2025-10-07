@@ -9,9 +9,8 @@ import java.io.IOException;
  *  Class that enables printing Log Messages into a file (log.txt)
  *  Extends the Base Logger class and implements the LogMessage interface
  */
-public class FileLogger extends Logger implements LogMessage {
+public class FileLogger extends LoggerFormatter implements Logger {
     public static final String LOG_FILE = "log.txt";
-    String fullLog;
 
     /**
      * Overridden method from LogMessage interface to write log to file as long as log isnt empty
@@ -19,7 +18,9 @@ public class FileLogger extends Logger implements LogMessage {
      * Throws exception if an IOException occurs
      */
     @Override
-    public void printLog() {
+    public void printLog(LogState state, String message) {
+        String fullLog = format(state, message);
+
         if (fullLog == null || fullLog.isEmpty()) {
             System.out.println("Log is empty");
             return;
@@ -40,7 +41,6 @@ public class FileLogger extends Logger implements LogMessage {
      */
     @Override
     public String format(LogState state, String message) {
-        fullLog = super.format(state, message);
-        return fullLog;
+        return super.format(state, message);
     }
 }

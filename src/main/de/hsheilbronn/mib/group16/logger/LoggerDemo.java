@@ -2,5 +2,8 @@ package de.hsheilbronn.mib.group16.logger;
 
 public class LoggerDemo {
     public static void main(String[] args) {
+        LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Hello World");
+        LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Hello World");
+
     }
 }
