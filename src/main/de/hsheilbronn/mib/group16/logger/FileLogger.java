@@ -5,7 +5,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- *
  * Class that enables printing Log Messages into a file (log.txt)
  * Extends the Base Logger class and implements the LogMessage interface
  */
@@ -17,6 +16,12 @@ public class FileLogger extends LoggerFormatter implements Logger {
 
     }
 
+    /**
+     * Gets file logger instance.
+     * Ensures only one instance of FileLogger exists
+     *
+     * @return the file logger instance
+     */
     public static FileLogger getFileLoggerInstance() {
         if (fileLoggerInstance == null) {
             fileLoggerInstance = new FileLogger();
@@ -30,7 +35,6 @@ public class FileLogger extends LoggerFormatter implements Logger {
      * Throws exception if an IOException occurs
      */
     @Override
-
     public void printLog(LogState state, String message) {
         String fullLog = format(state, message);
         try (BufferedWriter log = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
@@ -55,4 +59,6 @@ public class FileLogger extends LoggerFormatter implements Logger {
     }
 
 
+
 }
+
