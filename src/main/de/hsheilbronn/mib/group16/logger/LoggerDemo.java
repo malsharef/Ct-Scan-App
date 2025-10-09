@@ -17,6 +17,8 @@ public class LoggerDemo {
         LoggerFactory factory = LoggerFactory.getInstance();
         factory.getLogger("console").printLog(LogState.INFO, "Hello World");
 
+        // FileLogger.getFileLoggerInstance().clearLog();
+
 
     }
 }
