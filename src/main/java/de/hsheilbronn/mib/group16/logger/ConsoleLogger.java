@@ -9,7 +9,7 @@ public class ConsoleLogger extends LoggerFormatter implements Logger {
 
     private ConsoleLogger() {
     }
-    public static ConsoleLogger getInstance() {
+    public static ConsoleLogger getConsoleLoggerInstance() {
         if (instance == null) {
             instance = new ConsoleLogger();
         }
@@ -24,5 +24,6 @@ public class ConsoleLogger extends LoggerFormatter implements Logger {
     public void printLog(LogState state, String message) {
         System.out.println(format(state, message));
     }
+
 
 }
