@@ -2,22 +2,27 @@ package de.hsheilbronn.mib.group16.logger;
 
 public class LoggerDemo {
     public static void main(String[] args) {
-        LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Hello World");
-        LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Hello World");
+        // Testing Error Logger
+        LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Test Console Error");
+        LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Test File Error");
 
-        LoggerFactory.getLogger("console").printLog(LogState.INFO, "Hello World");
-        LoggerFactory.getLogger("file").printLog(LogState.INFO, "Hello World");
+        // Testing Info Logger
+        LoggerFactory.getLogger("console").printLog(LogState.INFO, "Test Console Info");
+        LoggerFactory.getLogger("file").printLog(LogState.INFO, "Test File Info");
 
-        LoggerFactory.getLogger("console").printLog(LogState.WARN, "Hello World");
-        LoggerFactory.getLogger("file").printLog(LogState.WARN, "Hello World");
+        // Testing Warn Logger
+        LoggerFactory.getLogger("console").printLog(LogState.WARN, "Test Console Warn");
+        LoggerFactory.getLogger("file").printLog(LogState.WARN, "Test File Warn");
 
+        // Testing Logging from a different class
         MyDemo demo = new MyDemo();
         demo.test();
 
-        LoggerFactory factory = LoggerFactory.getInstance();
-        factory.getLogger("console").printLog(LogState.INFO, "Hello World");
-
+        // Testing clearing the logging file
         // FileLogger.getFileLoggerInstance().clearLog();
+
+        // Testing Exception
+        // factory.getLogger("Email").printLog(LogState.INFO, "Hello World");
 
 
     }

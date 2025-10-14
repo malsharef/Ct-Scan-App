@@ -49,19 +49,6 @@ public class FileLogger extends LoggerFormatter implements Logger {
     }
 
     /**
-     * Overridden method from the Base Logger class
-     *
-     * @param state   enum that implies state of log message (WARN, INFO, ERROR)
-     * @param message message to be printed in log
-     * @return String of the full log
-     */
-    @Override
-    public String format(LogState state, String message) {
-        return super.format(state, message);
-    }
-
-
-    /**
      * Method to clear all logs in the file
      */
     public void clearLog() {
