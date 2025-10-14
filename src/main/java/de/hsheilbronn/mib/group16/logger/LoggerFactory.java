@@ -18,7 +18,7 @@ public class LoggerFactory {
         return switch (loggerName.toLowerCase()) {
             case "console" -> ConsoleLogger.getInstance();
             case "file" -> FileLogger.getFileLoggerInstance();
-            default -> throw new IllegalArgumentException("Unknown logger name: " + loggerName);
+            default -> throw new UnknownLoggerException(loggerName);
         };
     }
 }
