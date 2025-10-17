@@ -6,7 +6,7 @@ import java.io.IOException;
 
 /**
  * Class that enables printing Log Messages into a file (log.txt)
- * Extends the Base Logger class and implements the LogMessage interface
+ * Extends the Base Logger class and implements the LogMessage interface.
  */
 public class FileLogger extends LoggerFormatter implements Logger {
     private static final String LOG_FILE = "log.txt";
@@ -18,7 +18,7 @@ public class FileLogger extends LoggerFormatter implements Logger {
 
     /**
      * Gets file logger instance.
-     * Ensures only one instance of FileLogger exists
+     * Ensures only one instance of FileLogger exists.
      *
      * @return the file logger instance
      */
@@ -30,9 +30,9 @@ public class FileLogger extends LoggerFormatter implements Logger {
     }
 
     /**
-     * Overridden method from LogMessage interface to write log to file as long as log isn't empty
-     * Starts a new line after writing
-     * Throws exception if an IOException occurs
+     * Overridden method from LogMessage interface to write log into the file.
+     * Starts a new line after writing.
+     * Throws exception if an IOException occurs.
      * @param state   enum that implies state of log message (WARN, INFO, ERROR)
      * @param message message to be printed in log
      */

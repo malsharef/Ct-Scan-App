@@ -1,8 +1,8 @@
 package de.hsheilbronn.mib.group16.logger;
 
 /**
- * Class that enables printing Log Messages to the Console
- * Extends the Base Logger class and implements the LogMessage interface
+ * Class that enables printing Log Messages to the Console.
+ * Extends the Base Logger class and implements the LogMessage interface.
  */
 public class ConsoleLogger extends LoggerFormatter implements Logger {
     private static ConsoleLogger instance;
@@ -17,8 +17,7 @@ public class ConsoleLogger extends LoggerFormatter implements Logger {
     }
 
     /**
-     * Overridden method from LogMessage interface to print log to console
-     * Throws exception if an empty log is printed
+     * Overridden method from LogMessage interface to print log to console.
      */
     @Override
     public void printLog(LogState state, String message) {
