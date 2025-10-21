@@ -1,0 +1,3 @@
+21.10.2025, 14:42:19 ERROR: logger.LoggerDemo.main: Test File Error
+21.10.2025, 14:42:19 INFO: logger.LoggerDemo.main: Test File Info
+21.10.2025, 14:42:19 WARN: logger.LoggerDemo.main: Test File Warn
