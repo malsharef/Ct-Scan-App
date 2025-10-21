@@ -24,5 +24,4 @@ public class ConsoleLogger extends LoggerFormatter implements Logger {
         System.out.println(format(state, message));
     }
 
-
 }

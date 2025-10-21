@@ -12,9 +12,7 @@ public class FileLogger extends LoggerFormatter implements Logger {
     private static final String LOG_FILE = "log.txt";
     private static FileLogger fileLoggerInstance;
 
-    private FileLogger() {
-
-    }
+    private FileLogger() {}
 
     /**
      * Gets file logger instance.
