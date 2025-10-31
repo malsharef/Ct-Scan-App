@@ -1,6 +1,68 @@
-public class TxtDataHandler implements DataHandler {
-    public void read(String file) {
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
+public class TxtDataHandler implements DataHandler {
+    public PatientData read(String file) {
+        PatientData patient = new PatientData();
+        try (BufferedReader txtReader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = txtReader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty()) {
+                    continue;
+                }
+
+                if (line.equals("DATA")) {
+                    patient.setDimx(Integer.parseInt(txtReader.readLine()));
+                    patient.setDimy(Integer.parseInt(txtReader.readLine()));
+                    patient.setDimz(Integer.parseInt(txtReader.readLine()));
+                }
+
+                String[] data = line.split("\t");
+                if (data.length != 2) {
+                    continue;
+                }
+
+                String key  = data[0].trim();
+                String value = data[1].trim();
+
+                switch (key.toLowerCase()) {
+                    case "name": {
+                        patient.setName(value);
+                        break;
+                    }
+                    case "birth": {
+                        patient.setBirthdate(value);
+                        break;
+                    }
+                    case "weight": {
+                        patient.setWeight(Integer.parseInt(value));
+                        break;
+                    }
+                    case "height": {
+                        patient.setHeight(Integer.parseInt(value));
+                        break;
+                    }
+                    case "iz": {
+                        patient.setId(value);
+                        break;
+                    }
+                    case "image": {
+                        patient.setImageId(value);
+                        break;
+                    }
+                    default: {
+                        System.out.println("Couldn't find key: " + key);
+                        break;
+                    }
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+        return patient;
     }
 
     public void write() {}
