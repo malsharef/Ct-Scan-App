@@ -1,5 +1,7 @@
 public class BinDataHandler {
-    public void read(String file) {}
+    public PatientData read(String file) {
+        return  null;
+    }
 
     public void write() {}
 }

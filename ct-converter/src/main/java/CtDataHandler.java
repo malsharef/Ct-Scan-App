@@ -2,8 +2,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 
 public class CtDataHandler implements DataHandler {
-    public void read(String ctFile) {
+    public PatientData read(String ctFile) {
 
+        return  null;
     }
 
     public void write() {}

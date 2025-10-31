@@ -1,4 +1,4 @@
 public interface DataHandler {
-    public void read(String file);
+    public PatientData read(String file);
     public void write();
 }
