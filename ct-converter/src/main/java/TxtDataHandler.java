@@ -20,9 +20,6 @@ public class TxtDataHandler implements DataHandler {
                 }
 
                 String[] data = line.split("\t");
-                if (data.length != 2) {
-                    continue;
-                }
 
                 String key  = data[0].trim();
                 String value = data[1].trim();
@@ -65,5 +62,7 @@ public class TxtDataHandler implements DataHandler {
         return patient;
     }
 
-    public void write() {}
+    public void write(PatientData patient) {
+
+    }
 }

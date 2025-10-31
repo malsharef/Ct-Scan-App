@@ -7,5 +7,5 @@ public class CtDataHandler implements DataHandler {
         return  null;
     }
 
-    public void write() {}
+    public void write(PatientData patient) {}
 }

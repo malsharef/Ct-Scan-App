@@ -3,5 +3,5 @@ public class BinDataHandler {
         return  null;
     }
 
-    public void write() {}
+    public void write(PatientData patient) {}
 }
