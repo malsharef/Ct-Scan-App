@@ -1,6 +1,4 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class TxtDataHandler implements DataHandler {
     public PatientData read(String file) {
@@ -63,6 +61,10 @@ public class TxtDataHandler implements DataHandler {
     }
 
     public void write(PatientData patient) {
-
+        try (BufferedWriter txtWriter = new BufferedWriter(new FileWriter("DataViewer.txt"))) {
+            txtWriter.write(patient.toString());
+        }  catch (IOException e) {
+            System.out.println("Error writing file: " + e.getMessage());
+        }
     }
 }
