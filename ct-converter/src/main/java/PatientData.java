@@ -5,9 +5,12 @@ public class PatientData {
     private int height;
     private String id;
     private String imageId;
+
     private int dimx;
     private int dimy;
     private int dimz;
+
+    private short[] values;
 
     public String getName() {
         return name;
@@ -68,6 +71,9 @@ public class PatientData {
     }
 
     public void setDimx(int dimx) {
+        if (dimx < 0) {
+            throw new IllegalArgumentException("Dimx must be greater than zero.");
+        }
         this.dimx = dimx;
     }
 
@@ -76,6 +82,9 @@ public class PatientData {
     }
 
     public void setDimy(int dimy) {
+        if (dimy < 0) {
+            throw new IllegalArgumentException("Dimy must be greater than zero.");
+        }
         this.dimy = dimy;
     }
 
@@ -84,12 +93,23 @@ public class PatientData {
     }
 
     public void setDimz(int dimz) {
+        if (dimz < 0) {
+            throw new IllegalArgumentException("Dimz must be greater than zero.");
+        }
         this.dimz = dimz;
+    }
+
+    public short[] getValues() {
+        return values;
+    }
+
+    public void setValues(short[] values) {
+        this.values = values;
     }
 
     @Override
     public String toString() {
-        return "name\t" + name + "\ndate\t" + birthdate + "\nweight\t" + weight + "\nheight\t" + height
-                + "\nIZ\t" + id + "\nimage\t" + imageId + "\nDATA\n" + dimx + "\n" + dimy + "\n" + dimz;
+        return "name\t" + getName() + "\ndate\t" + getBirthdate() + "\nweight\t" + getWeight() + "\nheight\t" + getHeight()
+                + "\nIZ\t" + getId() + "\nimage\t" + getImageId() + "\nDATA\n" + getDimx() + "\n" + getDimy() + "\n" + getDimz();
     }
 }
