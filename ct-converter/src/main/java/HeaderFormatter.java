@@ -3,6 +3,9 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 
 public class HeaderFormatter {
+    /**
+     * Private Constructor so HeaderFormatter can't be instantiated
+     */
     private HeaderFormatter() {}
 
     public static PatientData readHeader(BufferedReader reader) throws IOException {
@@ -19,6 +22,7 @@ public class HeaderFormatter {
                 patient.setDimx(Integer.parseInt(reader.readLine()));
                 patient.setDimy(Integer.parseInt(reader.readLine()));
                 patient.setDimz(Integer.parseInt(reader.readLine()));
+                break; // Stop while loop after reading all 3 dimension values
             }
 
             String[] data = line.split("\t");
