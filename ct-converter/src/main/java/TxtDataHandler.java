@@ -60,8 +60,12 @@ public class TxtDataHandler implements DataHandler {
         return patient;
     }
 
-    public void write(PatientData patient) {
-        try (BufferedWriter txtWriter = new BufferedWriter(new FileWriter("DataViewer.txt"))) {
+    public void write(PatientData patient, String fileName) {
+        if (!fileName.endsWith(".txt")) {
+            System.out.println("To use TxtDataHandler, the file must end with .txt");
+            return;
+        }
+        try (BufferedWriter txtWriter = new BufferedWriter(new FileWriter(fileName))) {
             txtWriter.write(patient.toString());
         }  catch (IOException e) {
             System.out.println("Error writing file: " + e.getMessage());
