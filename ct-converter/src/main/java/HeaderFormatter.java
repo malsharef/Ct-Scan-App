@@ -1,0 +1,66 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+
+public class HeaderFormatter {
+    private HeaderFormatter() {}
+
+    public static PatientData readHeader(BufferedReader reader) throws IOException {
+        PatientData patient = new PatientData();
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            line = line.trim();
+            if (line.isEmpty()) {
+                continue;
+            }
+
+            if (line.equals("DATA")) {
+                patient.setDimx(Integer.parseInt(reader.readLine()));
+                patient.setDimy(Integer.parseInt(reader.readLine()));
+                patient.setDimz(Integer.parseInt(reader.readLine()));
+            }
+
+            String[] data = line.split("\t");
+
+            String key  = data[0].trim();
+            String value = data[1].trim();
+
+            switch (key.toLowerCase()) {
+                case "name": {
+                    patient.setName(value);
+                    break;
+                }
+                case "birth": {
+                    patient.setBirthdate(value);
+                    break;
+                }
+                case "weight": {
+                    patient.setWeight(Integer.parseInt(value));
+                    break;
+                }
+                case "height": {
+                    patient.setHeight(Integer.parseInt(value));
+                    break;
+                }
+                case "iz": {
+                    patient.setId(value);
+                    break;
+                }
+                case "image": {
+                    patient.setImageId(value);
+                    break;
+                }
+                default: {
+                    System.out.println("Couldn't find key: " + key);
+                    break;
+                }
+            }
+        }
+        return patient;
+    }
+
+    public static void writeHeader(BufferedWriter writer, PatientData patient) throws IOException {
+        writer.write(patient.toString());
+    }
+}
