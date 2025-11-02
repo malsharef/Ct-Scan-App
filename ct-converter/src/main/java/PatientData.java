@@ -10,7 +10,7 @@ public class PatientData {
     private int dimy;
     private int dimz;
 
-    private short[] values;
+    private short[][][] values;
 
     public String getName() {
         return name;
@@ -70,42 +70,33 @@ public class PatientData {
         return dimx;
     }
 
-    public void setDimx(int dimx) {
-        if (dimx < 0) {
-            throw new IllegalArgumentException("Dimx must be greater than zero.");
-        }
-        this.dimx = dimx;
-    }
-
     public int getDimy() {
         return dimy;
-    }
-
-    public void setDimy(int dimy) {
-        if (dimy < 0) {
-            throw new IllegalArgumentException("Dimy must be greater than zero.");
-        }
-        this.dimy = dimy;
     }
 
     public int getDimz() {
         return dimz;
     }
 
-    public void setDimz(int dimz) {
-        if (dimz < 0) {
-            throw new IllegalArgumentException("Dimz must be greater than zero.");
+    public void setDimensions(int x, int y, int z) {
+        if (x <= 0 || y <= 0 || z <= 0) {
+            throw new IllegalArgumentException("All dimensions must be larger than 0.");
         }
-        this.dimz = dimz;
+        this.dimx = x;
+        this.dimy = y;
+        this.dimz = z;
+        this.values = new short[z][y][x];
     }
 
-    public short[] getValues() {
+
+    public short[][][] getValues() {
         return values;
     }
 
-    public void setValues(short[] values) {
+    public void setValues(short[][][] values) {
         this.values = values;
     }
+
 
     @Override
     public String toString() {
