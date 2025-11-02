@@ -1,6 +1,10 @@
 import java.io.*;
 
 public class ImageFormatter {
+    private ImageFormatter() {
+
+    }
+
     public static void readImage(DataInputStream inputStream, PatientData patient) throws IOException {
         int dimz = patient.getDimz();
         int dimy = patient.getDimy();
