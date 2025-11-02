@@ -9,7 +9,8 @@ public class HeaderFormatter {
     private HeaderFormatter() {}
 
     public static PatientData readHeader(BufferedReader reader) throws IOException {
-        PatientData patient = new PatientData();
+        PatientData patient = PatientData.getInstance();
+
         String line;
 
         while ((line = reader.readLine()) != null) {
@@ -19,9 +20,10 @@ public class HeaderFormatter {
             }
 
             if (line.equals("DATA")) {
-                patient.setDimx(Integer.parseInt(reader.readLine()));
-                patient.setDimy(Integer.parseInt(reader.readLine()));
-                patient.setDimz(Integer.parseInt(reader.readLine()));
+                int x = Integer.parseInt(reader.readLine());
+                int y = Integer.parseInt(reader.readLine());
+                int z = Integer.parseInt(reader.readLine());
+                patient.setDimensions(x, y, z);
                 break; // Stop while loop after reading all 3 dimension values
             }
 

@@ -9,6 +9,7 @@ public class ConsoleLogger extends LoggerFormatter implements Logger {
 
     private ConsoleLogger() {
     }
+
     public static ConsoleLogger getConsoleLoggerInstance() {
         if (instance == null) {
             instance = new ConsoleLogger();
