@@ -3,7 +3,7 @@ import java.io.*;
 public class CtDataHandler implements DataHandler {
 
     public PatientData read(String ctFile) {
-        PatientData patient = new PatientData();
+        PatientData patient = PatientData.getInstance();
         try (FileInputStream fis = new FileInputStream(ctFile);
                 BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(fis));
         DataInputStream dataInputStream = new DataInputStream(fis)

@@ -9,7 +9,8 @@ public class HeaderFormatter {
     private HeaderFormatter() {}
 
     public static PatientData readHeader(BufferedReader reader) throws IOException {
-        PatientData patient = new PatientData();
+        PatientData patient = PatientData.getInstance();
+
         String line;
 
         while ((line = reader.readLine()) != null) {

@@ -12,7 +12,8 @@ public class FileLogger extends LoggerFormatter implements Logger {
     private static final String LOG_FILE = "log.txt";
     private static FileLogger fileLoggerInstance;
 
-    private FileLogger() {}
+    private FileLogger() {
+    }
 
     /**
      * Gets file logger instance.
@@ -31,6 +32,7 @@ public class FileLogger extends LoggerFormatter implements Logger {
      * Overridden method from LogMessage interface to write log into the file.
      * Starts a new line after writing.
      * Throws exception if an IOException occurs.
+     *
      * @param state   enum that implies state of log message (WARN, INFO, ERROR)
      * @param message message to be printed in log
      */

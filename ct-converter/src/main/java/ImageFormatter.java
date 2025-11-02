@@ -5,7 +5,8 @@ public class ImageFormatter {
 
     }
 
-    public static void readImage(DataInputStream inputStream, PatientData patient) throws IOException {
+    public static void readImage(DataInputStream inputStream) throws IOException {
+       PatientData patient =  PatientData.getInstance();
         int dimz = patient.getDimz();
         int dimy = patient.getDimy();
         int dimx = patient.getDimx();
