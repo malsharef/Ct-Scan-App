@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class PatientData {
     private String name;
     private String birthdate;
@@ -90,6 +92,7 @@ public class PatientData {
 
 
     public short[][][] getValues() {
+
         return values;
     }
 
