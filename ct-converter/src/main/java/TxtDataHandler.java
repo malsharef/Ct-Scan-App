@@ -5,7 +5,7 @@ import java.io.*;
 
 public class TxtDataHandler implements DataHandler {
     public PatientData read(String file) {
-        PatientData patient = new PatientData();
+        PatientData patient = PatientData.getInstance();
         try (BufferedReader txtReader = new BufferedReader(new FileReader(file))) {
             HeaderFormatter.readHeader(txtReader);
         } catch (IOException e) {

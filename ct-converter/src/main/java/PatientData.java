@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 public class PatientData {
     private String name;
     private String birthdate;
@@ -11,8 +9,18 @@ public class PatientData {
     private int dimx;
     private int dimy;
     private int dimz;
-
     private short[][][] values;
+
+    private static PatientData instance;
+
+    private PatientData(){}
+
+    public static PatientData getInstance(){
+        if (instance == null){
+            instance = new PatientData();
+        }
+        return instance;
+    }
 
     public String getName() {
         return name;

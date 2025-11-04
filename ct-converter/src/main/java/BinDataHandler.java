@@ -5,8 +5,6 @@ import java.io.*;
 
 public class BinDataHandler implements DataHandler {
     public PatientData read(String file) {
-        PatientData patient = PatientData.getInstance();
-       new TxtDataHandler().read("ct-converter/src/main/resources/dataViewer2.txt");
         try (DataInputStream inputStream = new DataInputStream(new FileInputStream(file))) {
             ImageFormatter.readImage(inputStream);
 
@@ -14,7 +12,7 @@ public class BinDataHandler implements DataHandler {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't read file: " +e.getMessage());
         }
 
-        return patient;
+        return PatientData.getInstance();
     }
 
 
