@@ -26,7 +26,7 @@ public class ImageFormatter {
 
 
 
-    public static void writeImage(DataOutputStream outputStream, PatientData patient) throws IOException {
+    public static void writeImage(BufferedOutputStream outputStream, PatientData patient) throws IOException {
         short[][][] values = patient.getValues();
         int dimz = patient.getDimz();
         int dimy = patient.getDimy();
@@ -35,7 +35,7 @@ public class ImageFormatter {
         for (int z = 0; z < dimz; z++) {
             for (int y = 0; y < dimy; y++) {
                 for (int x = 0; x < dimx; x++) {
-                    outputStream.writeShort(values[z][y][x]);
+                    outputStream.write(values[z][y][x]);
                 }
             }
         }

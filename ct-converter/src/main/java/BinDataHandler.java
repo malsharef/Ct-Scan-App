@@ -21,8 +21,10 @@ public class BinDataHandler implements DataHandler {
             System.out.println("To use BinDataHandler, the file must end with .bin");
             return;
         }
-        try (DataOutputStream outputStream = new DataOutputStream(new FileOutputStream(fileName))) {
+        try (BufferedOutputStream outputStream = new BufferedOutputStream(new FileOutputStream(fileName))) {
             ImageFormatter.writeImage(outputStream, patient);
+
+
         }  catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't write file: " + e.getMessage());
         }
