@@ -1,5 +1,4 @@
 import de.hsheilbronn.mib.group16.logger.LogState;
-import de.hsheilbronn.mib.group16.logger.Logger;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.*;
@@ -7,7 +6,8 @@ import java.io.*;
 public class TxtDataHandler implements DataHandler {
     private static TxtDataHandler instance;
 
-    private TxtDataHandler() {}
+    private TxtDataHandler() {
+    }
 
     public static TxtDataHandler getInstance() {
         if (instance == null) {
@@ -35,7 +35,7 @@ public class TxtDataHandler implements DataHandler {
         try (BufferedWriter txtWriter = new BufferedWriter(new FileWriter(fileName))) {
             HeaderFormatter.writeHeader(txtWriter, patient);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "File successfully written to: " + fileName);
-        }  catch (IOException e) {
+        } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't write file: " + e.getMessage());
         }
     }

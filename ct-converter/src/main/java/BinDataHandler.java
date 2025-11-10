@@ -6,7 +6,8 @@ import java.io.*;
 public class BinDataHandler implements DataHandler {
     private static BinDataHandler instance;
 
-    private BinDataHandler(){}
+    private BinDataHandler() {
+    }
 
     public static BinDataHandler getInstance() {
         if (instance == null) {
@@ -17,7 +18,7 @@ public class BinDataHandler implements DataHandler {
 
     public PatientData read(String file) {
         try (DataInputStream inputStream = new DataInputStream(new FileInputStream(file))) {
-            PatientData patient =  PatientData.getInstance();
+            PatientData patient = PatientData.getInstance();
             int dimz = patient.getDimz();
             int dimy = patient.getDimy();
             int dimx = patient.getDimx();
@@ -35,7 +36,7 @@ public class BinDataHandler implements DataHandler {
             patient.setValues(values);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, file + " successfully read.");
         } catch (IOException e) {
-            LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't read file: " +e.getMessage());
+            LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't read file: " + e.getMessage());
         }
 
         return PatientData.getInstance();
@@ -61,7 +62,7 @@ public class BinDataHandler implements DataHandler {
                 }
             }
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "File successfully written to: " + fileName);
-        }  catch (IOException e) {
+        } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't write file: " + e.getMessage());
         }
 
