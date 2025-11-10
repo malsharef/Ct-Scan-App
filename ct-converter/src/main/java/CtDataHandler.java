@@ -5,6 +5,16 @@ import java.io.*;
 import java.util.Scanner;
 
 public class CtDataHandler implements DataHandler {
+    private static CtDataHandler instance;
+
+    private CtDataHandler(){}
+
+    public static CtDataHandler getInstance() {
+        if (instance == null){
+            instance = new CtDataHandler();
+        }
+        return instance;
+    }
 
     public PatientData read(String ctFile) {
         PatientData patient = PatientData.getInstance();

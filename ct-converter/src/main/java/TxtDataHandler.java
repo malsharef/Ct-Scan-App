@@ -5,6 +5,17 @@ import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 import java.io.*;
 
 public class TxtDataHandler implements DataHandler {
+    private static TxtDataHandler instance;
+
+    private TxtDataHandler() {}
+
+    public static TxtDataHandler getInstance() {
+        if (instance == null) {
+            instance = new TxtDataHandler();
+        }
+        return instance;
+    }
+
     public PatientData read(String file) {
         PatientData patient = PatientData.getInstance();
         try (BufferedReader txtReader = new BufferedReader(new FileReader(file))) {
