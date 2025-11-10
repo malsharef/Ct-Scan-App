@@ -110,7 +110,7 @@ public class PatientData {
 
     @Override
     public String toString() {
-        return "name\t" + getName() + "\ndate\t" + getBirthdate() + "\nweight\t" + getWeight() + "\nheight\t" + getHeight()
+        return "name\t" + getName() + "\nbirth\t" + getBirthdate() + "\nweight\t" + getWeight() + "\nheight\t" + getHeight()
                 + "\nIZ\t" + getId() + "\nimage\t" + getImageId() + "\nDATA\n" + getDimx() + "\n" + getDimy() + "\n" + getDimz();
     }
 }
