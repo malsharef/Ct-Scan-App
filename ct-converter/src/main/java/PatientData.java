@@ -1,22 +1,21 @@
 public class PatientData {
+    private static PatientData instance;
     private String name;
     private String birthdate;
     private int weight;
     private int height;
     private String id;
     private String imageId;
-
     private int dimx;
     private int dimy;
     private int dimz;
     private short[][][] values;
 
-    private static PatientData instance;
+    private PatientData() {
+    }
 
-    private PatientData(){}
-
-    public static PatientData getInstance(){
-        if (instance == null){
+    public static PatientData getInstance() {
+        if (instance == null) {
             instance = new PatientData();
         }
         return instance;

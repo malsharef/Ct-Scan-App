@@ -6,7 +6,8 @@ public class HeaderFormatter {
     /**
      * Private Constructor so HeaderFormatter can't be instantiated
      */
-    private HeaderFormatter() {}
+    private HeaderFormatter() {
+    }
 
     public static PatientData readHeader(BufferedReader reader) throws IOException {
         PatientData patient = PatientData.getInstance();
@@ -29,7 +30,7 @@ public class HeaderFormatter {
 
             String[] data = line.split("\t");
 
-            String key  = data[0].trim();
+            String key = data[0].trim();
             String value = data[1].trim();
 
             switch (key.toLowerCase()) {

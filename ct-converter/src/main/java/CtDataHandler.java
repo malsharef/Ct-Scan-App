@@ -7,10 +7,11 @@ import java.util.Scanner;
 public class CtDataHandler implements DataHandler {
     private static CtDataHandler instance;
 
-    private CtDataHandler(){}
+    private CtDataHandler() {
+    }
 
     public static CtDataHandler getInstance() {
-        if (instance == null){
+        if (instance == null) {
             instance = new CtDataHandler();
         }
         return instance;
@@ -19,7 +20,7 @@ public class CtDataHandler implements DataHandler {
     public PatientData read(String ctFile) {
         PatientData patient = PatientData.getInstance();
         try (Scanner scanner = new Scanner(new File(ctFile));
-            BufferedReader br = new BufferedReader(new FileReader(ctFile))) {
+             BufferedReader br = new BufferedReader(new FileReader(ctFile))) {
             HeaderFormatter.readHeader(br);
             int dimx = patient.getDimx();
             int dimy = patient.getDimy();
@@ -37,7 +38,7 @@ public class CtDataHandler implements DataHandler {
                 }
             }
             patient.setValues(values);
-            LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully read patient data from file: " +ctFile);
+            LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully read patient data from file: " + ctFile);
         } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Could not read file: " + e.getMessage());
         }
