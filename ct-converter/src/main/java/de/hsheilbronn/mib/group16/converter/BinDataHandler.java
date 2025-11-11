@@ -19,7 +19,7 @@ public class BinDataHandler implements DataHandler {
     }
 
     public PatientData read(String file) {
-        try (DataInputStream inputStream = new DataInputStream(new FileInputStream(file))) {
+        try (DataInputStream inputStream = new DataInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             PatientData patient = PatientData.getInstance();
             int dimz = patient.getDimz();
             int dimy = patient.getDimy();
