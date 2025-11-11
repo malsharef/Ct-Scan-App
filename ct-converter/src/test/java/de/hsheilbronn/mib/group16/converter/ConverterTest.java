@@ -9,9 +9,11 @@ public class ConverterTest {
 
     }
 
+    @Test
     void testInvalidConvertInput() {
     }
 
+    @Test
     void testIOException() {
 
     }
