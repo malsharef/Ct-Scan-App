@@ -1,10 +1,12 @@
+package de.hsheilbronn.mib.group16.converter;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
 public class HeaderFormatter {
     /**
-     * Private Constructor so HeaderFormatter can't be instantiated
+     * Private Constructor so de.hsheilbronn.mib.group16.logger.HeaderFormatter can't be instantiated
      */
     private HeaderFormatter() {
     }

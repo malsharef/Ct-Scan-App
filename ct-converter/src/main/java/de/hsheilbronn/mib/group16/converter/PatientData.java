@@ -1,3 +1,5 @@
+package de.hsheilbronn.mib.group16.converter;
+
 public class PatientData {
     private static PatientData instance;
     private String name;
