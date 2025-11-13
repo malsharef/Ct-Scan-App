@@ -5,11 +5,41 @@ import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.*;
 
+/**
+ * Class that reads data formats of Musterstadt 1 hospital (.txt and .bin files)
+ */
 public class Musterstadt1Reader implements Reader {
+    private static Musterstadt1Reader instance;
+
+    /**
+     * Private constructor to make sure there is only one instance of {@link Musterstadt1Reader}
+     */
+    private Musterstadt1Reader() {
+    }
+
+    /**
+     * Manages instance of {@link Musterstadt1Reader}
+     * If instance hasn't been created yet, it creates it
+     *
+     * @return instance of {@link Musterstadt1Reader}
+     */
+    public static Musterstadt1Reader getInstance() {
+        if (instance == null) {
+            instance = new Musterstadt1Reader();
+        }
+        return instance;
+    }
+
+    /**
+     * Method that reads file and stores the information in a {@link PatientData} object
+     *
+     * @param file file to be read WITHOUT file ending
+     * @return instance of {@link PatientData} containing information from files
+     */
     public PatientData read(String file) {
-        PatientData patient = PatientData.getInstance();
+        PatientData patient = new PatientData();
         try (BufferedReader txtReader = new BufferedReader(new FileReader(file + ".txt"))) {
-            HeaderFormatter.readHeader(txtReader);
+            HeaderFormatter.readHeader(txtReader, patient);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, file + ".txt successfully read.");
         } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't read file: " + e.getMessage());

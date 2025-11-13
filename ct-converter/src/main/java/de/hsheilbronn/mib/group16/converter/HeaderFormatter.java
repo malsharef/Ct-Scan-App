@@ -1,19 +1,32 @@
 package de.hsheilbronn.mib.group16.converter;
 
+import de.hsheilbronn.mib.group16.logger.LogState;
+import de.hsheilbronn.mib.group16.logger.LoggerFactory;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
+/**
+ * Class that formats the header part of the .ct and .txt files (main patient data)
+ */
 public class HeaderFormatter {
     /**
-     * Private Constructor so de.hsheilbronn.mib.group16.logger.HeaderFormatter can't be instantiated
+     * Private Constructor so {@link HeaderFormatter} can't be instantiated
      */
     private HeaderFormatter() {
     }
 
-    public static PatientData readHeader(BufferedReader reader) throws IOException {
-        PatientData patient = PatientData.getInstance();
-
+    /**
+     * Reads header using a switch statement.
+     * If the file contains more information than specified, it prints a warn statement
+     *
+     * @param patient instance of {@link PatientData} to store information in
+     * @param reader instance of BufferedReader
+     * @return the patient data stored in a {@link PatientData} object
+     * @throws IOException if anything goes wrong while reading
+     */
+    public static PatientData readHeader(BufferedReader reader, PatientData patient) throws IOException {
         String line;
 
         while ((line = reader.readLine()) != null) {
@@ -61,7 +74,7 @@ public class HeaderFormatter {
                     break;
                 }
                 default: {
-                    System.out.println("Couldn't find key: " + key);
+                    LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Coudln't find key: " + key);
                     break;
                 }
             }
@@ -69,6 +82,13 @@ public class HeaderFormatter {
         return patient;
     }
 
+    /**
+     * Writes Header using {@link PatientData#toString()}
+     *
+     * @param writer  instance of BufferedWriter
+     * @param patient instance of PatientData (where data is stored in)
+     * @throws IOException in case anything goes wrong while writing
+     */
     public static void writeHeader(BufferedWriter writer, PatientData patient) throws IOException {
         writer.write(patient.toString());
     }

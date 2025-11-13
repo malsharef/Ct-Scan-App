@@ -1,7 +1,9 @@
 package de.hsheilbronn.mib.group16.converter;
 
+/**
+ * Class that stores information from .ct, .txt and .bin files
+ */
 public class PatientData {
-    private static PatientData instance;
     private String name;
     private String birthdate;
     private int weight;
@@ -12,16 +14,6 @@ public class PatientData {
     private int dimy;
     private int dimz;
     private short[][][] values;
-
-    private PatientData() {
-    }
-
-    public static PatientData getInstance() {
-        if (instance == null) {
-            instance = new PatientData();
-        }
-        return instance;
-    }
 
     public String getName() {
         return name;
@@ -43,6 +35,11 @@ public class PatientData {
         return weight;
     }
 
+    /**
+     * Sets weight.
+     *
+     * @param weight can't be less than 0 or greater than 1000
+     */
     public void setWeight(int weight) {
         if (weight < 0 || weight > 1000) {
             throw new IllegalArgumentException("Weight must be between 0 and 1000kg.");
@@ -54,6 +51,11 @@ public class PatientData {
         return height;
     }
 
+    /**
+     * Sets height.
+     *
+     * @param height can't be less than 0 or greater than 500
+     */
     public void setHeight(int height) {
         if (height < 0 || height > 500) {
             throw new IllegalArgumentException("Height must be between 0 and 500cm.");
@@ -89,6 +91,10 @@ public class PatientData {
         return dimz;
     }
 
+    /**
+     * Sets dimensions
+     * Dimensions can't be negative.
+     */
     public void setDimensions(int x, int y, int z) {
         if (x <= 0 || y <= 0 || z <= 0) {
             throw new IllegalArgumentException("All dimensions must be larger than 0.");
@@ -99,7 +105,6 @@ public class PatientData {
         this.values = new short[z][y][x];
     }
 
-
     public short[][][] getValues() {
 
         return values;
@@ -109,7 +114,10 @@ public class PatientData {
         this.values = values;
     }
 
-
+    /**
+     * toString method that formats all PatientData information (without short array)
+     * @return returns formatted String
+     */
     @Override
     public String toString() {
         return "name\t" + getName() + "\nbirth\t" + getBirthdate() + "\nweight\t" + getWeight() + "\nheight\t" + getHeight()
