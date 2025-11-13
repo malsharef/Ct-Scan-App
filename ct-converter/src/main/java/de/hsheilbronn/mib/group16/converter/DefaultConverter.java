@@ -35,6 +35,7 @@ public class DefaultConverter implements Converter {
     public void convert(String hospitalName, String fileName) {
         if (fileName.endsWith(".ct") || fileName.endsWith(".bin") || fileName.endsWith(".txt")) {
             LoggerFactory.getLogger("console").printLog(LogState.WARN, "Please make sure the input file doesn't contain any file ending (no .txt / .bin / .ct");
+            return;
         }
         switch (hospitalName.toLowerCase()) {
             case "musterstadt 1":
@@ -49,3 +50,4 @@ public class DefaultConverter implements Converter {
 
     }
 }
+

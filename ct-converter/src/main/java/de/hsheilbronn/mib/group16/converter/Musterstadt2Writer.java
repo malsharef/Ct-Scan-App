@@ -42,7 +42,7 @@ public class Musterstadt2Writer implements Writer {
         } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't write file: " + e.getMessage());
         }
-        try (BufferedOutputStream outputStream = new BufferedOutputStream(new FileOutputStream(file + ".bin"))) {
+        try (DataOutputStream outputStream = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(file + ".bin")))) {
             short[][][] values = patient.getValues();
             int dimz = patient.getDimz();
             int dimy = patient.getDimy();
@@ -51,7 +51,7 @@ public class Musterstadt2Writer implements Writer {
             for (int z = 0; z < dimz; z++) {
                 for (int y = 0; y < dimy; y++) {
                     for (int x = 0; x < dimx; x++) {
-                        outputStream.write(values[z][y][x]);
+                        outputStream.writeShort(values[z][y][x]);
                     }
                 }
             }
