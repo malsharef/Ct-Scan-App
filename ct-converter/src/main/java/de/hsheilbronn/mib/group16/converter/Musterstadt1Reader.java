@@ -9,8 +9,30 @@ import java.io.*;
  * Class that reads data formats of Musterstadt 1 hospital (.txt and .bin files)
  */
 public class Musterstadt1Reader implements Reader {
+    private static Musterstadt1Reader instance;
+
+    /**
+     * Private constructor to make sure there is only one instance of {@link Musterstadt1Reader}
+     */
+    private Musterstadt1Reader() {
+    }
+
+    /**
+     * Manages instance of {@link Musterstadt1Reader}
+     * If instance hasn't been created yet, it creates it
+     *
+     * @return instance of {@link Musterstadt1Reader}
+     */
+    public static Musterstadt1Reader getInstance() {
+        if (instance == null) {
+            instance = new Musterstadt1Reader();
+        }
+        return instance;
+    }
+
     /**
      * Method that reads file and stores the information in a {@link PatientData} object
+     *
      * @param file file to be read WITHOUT file ending
      * @return instance of {@link PatientData} containing information from files
      */

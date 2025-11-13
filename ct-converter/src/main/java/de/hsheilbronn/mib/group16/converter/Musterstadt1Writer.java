@@ -11,8 +11,30 @@ import java.io.IOException;
  * Class that writes a file in Musterstadt 1 format (.ct).
  */
 public class Musterstadt1Writer implements Writer {
+    private static Musterstadt1Writer instance;
+
+    /**
+     * Private constructor to make sure there is only one instance of {@link Musterstadt1Writer}
+     */
+    private Musterstadt1Writer() {
+    }
+
+    /**
+     * Manages instance of {@link Musterstadt1Writer}
+     * If instance hasn't been created yet, it creates it
+     *
+     * @return instance of {@link Musterstadt1Writer}
+     */
+    public static Musterstadt1Writer getInstance() {
+        if (instance == null) {
+            instance = new Musterstadt1Writer();
+        }
+        return instance;
+    }
+
     /**
      * Method that writes a .ct file using the information from a {@link PatientData} object
+     *
      * @param file name of the file that is going to be written WITHOUT any ending
      */
     public void write(PatientData patient, String file) {

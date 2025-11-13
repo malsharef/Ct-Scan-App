@@ -35,14 +35,10 @@ public class DefaultConverter implements Converter {
     public void convert(String hospitalName, String fileName) {
         switch (hospitalName.toLowerCase()) {
             case "musterstadt 1":
-                Musterstadt1Reader reader = new Musterstadt1Reader();
-                Musterstadt1Writer writer = new Musterstadt1Writer();
-                writer.write(reader.read(fileName),fileName);
+                Musterstadt1Writer.getInstance().write(Musterstadt1Reader.getInstance().read(fileName),fileName);
                 break;
             case "musterstadt 2":
-                Musterstadt2Reader reader2 = new Musterstadt2Reader();
-                Musterstadt2Writer writer2 = new Musterstadt2Writer();
-                writer2.write(reader2.read(fileName),fileName);
+                Musterstadt2Writer.getInstance().write(Musterstadt2Reader.getInstance().read(fileName),fileName);
                 break;
             default:
                 LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't recognize hospital name: " + hospitalName);

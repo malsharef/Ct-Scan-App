@@ -13,8 +13,30 @@ import java.util.Scanner;
  * Class that reads data formats of Musterstadt 2 hospital (.ct files)
  */
 public class Musterstadt2Reader implements Reader {
+    private static Musterstadt2Reader instance;
+
+    /**
+     * Private constructor to make sure there is only one instance of {@link Musterstadt2Reader}
+     */
+    private Musterstadt2Reader() {
+    }
+
+    /**
+     * Manages instance of {@link Musterstadt2Reader}
+     * If instance hasn't been created yet, it creates it
+     *
+     * @return instance of {@link Musterstadt2Reader}
+     */
+    public static Musterstadt2Reader getInstance() {
+        if (instance == null) {
+            instance = new Musterstadt2Reader();
+        }
+        return instance;
+    }
+
     /**
      * Method that reads file and stores the information in a {@link PatientData} object
+     *
      * @param file file to be read WITHOUT file ending
      * @return instance of {@link PatientData} containing information from file
      */
