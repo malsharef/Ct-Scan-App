@@ -2,7 +2,7 @@ package de.hsheilbronn.mib.group16.converter;
 
 import org.junit.jupiter.api.Test;
 
-public class ConverterTest {
+public class DefaultConverterTest {
 
     @Test
     void testConvert() {
