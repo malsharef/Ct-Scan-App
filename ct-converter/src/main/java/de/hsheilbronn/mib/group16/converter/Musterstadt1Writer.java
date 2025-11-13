@@ -30,7 +30,7 @@ public class Musterstadt1Writer implements Writer {
             }
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "File successfully written to: " + file + ".ct");
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't write file: " + e.getMessage());
         }
     }
 }
