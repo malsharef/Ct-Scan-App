@@ -20,13 +20,13 @@ public class HeaderFormatter {
     /**
      * Reads header using a switch statement.
      * If the file contains more information than specified, it prints a warn statement
+     *
+     * @param patient instance of {@link PatientData} to store information in
      * @param reader instance of BufferedReader
      * @return the patient data stored in a {@link PatientData} object
      * @throws IOException if anything goes wrong while reading
      */
-    public static PatientData readHeader(BufferedReader reader) throws IOException {
-        PatientData patient = new PatientData();
-
+    public static PatientData readHeader(BufferedReader reader, PatientData patient) throws IOException {
         String line;
 
         while ((line = reader.readLine()) != null) {
@@ -74,7 +74,7 @@ public class HeaderFormatter {
                     break;
                 }
                 default: {
-                    LoggerFactory.getLogger("console").printLog(LogState.ERROR,"Coudln't find key: " + key);
+                    LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Coudln't find key: " + key);
                     break;
                 }
             }

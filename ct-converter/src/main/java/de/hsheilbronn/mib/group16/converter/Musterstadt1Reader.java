@@ -39,7 +39,7 @@ public class Musterstadt1Reader implements Reader {
     public PatientData read(String file) {
         PatientData patient = new PatientData();
         try (BufferedReader txtReader = new BufferedReader(new FileReader(file + ".txt"))) {
-            HeaderFormatter.readHeader(txtReader);
+            HeaderFormatter.readHeader(txtReader, patient);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, file + ".txt successfully read.");
         } catch (IOException e) {
             LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't read file: " + e.getMessage());

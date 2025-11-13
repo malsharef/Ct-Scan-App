@@ -44,7 +44,7 @@ public class Musterstadt2Reader implements Reader {
         PatientData patient = new PatientData();
         try (Scanner scanner = new Scanner(new File(file + ".ct"));
              BufferedReader br = new BufferedReader(new FileReader(file + ".ct"))) {
-            HeaderFormatter.readHeader(br);
+            HeaderFormatter.readHeader(br, patient);
             int dimx = patient.getDimx();
             int dimy = patient.getDimy();
             int dimz = patient.getDimz();
