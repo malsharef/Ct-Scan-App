@@ -24,7 +24,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>ct-logger</module>
-        <module>ct-converter</module>
+        <module>ct-defaultConverter</module>
     </modules>
 
     <properties>
