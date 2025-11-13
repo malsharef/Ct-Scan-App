@@ -7,9 +7,15 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * Class that writes a file in Musterstadt 1 format (.ct).
+ */
 public class Musterstadt1Writer implements Writer {
-    public void write(String file) {
-        PatientData patient = PatientData.getInstance();
+    /**
+     * Method that writes a .ct file using the information from a {@link PatientData} object
+     * @param file name of the file that is going to be written WITHOUT any ending
+     */
+    public void write(PatientData patient, String file) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file + ".ct"))) {
             writer.write(patient.toString());
             writer.newLine();

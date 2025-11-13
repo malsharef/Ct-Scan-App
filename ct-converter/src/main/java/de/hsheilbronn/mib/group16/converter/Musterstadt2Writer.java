@@ -5,9 +5,15 @@ import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.*;
 
+/**
+ * Class that writes a file in Musterstadt 1 format (.txt and .bin).
+ */
 public class Musterstadt2Writer implements Writer {
-    public void write(String file) {
-        PatientData patient = PatientData.getInstance();
+    /**
+     * Method that writes a .txt and .bin file using the information from a {@link PatientData} object
+     * @param file name of the file that is going to be written WITHOUT any ending
+     */
+    public void write(PatientData patient, String file) {
         try (BufferedWriter txtWriter = new BufferedWriter(new FileWriter(file + ".txt"))) {
             HeaderFormatter.writeHeader(txtWriter, patient);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "File successfully written to: " + file + ".txt");

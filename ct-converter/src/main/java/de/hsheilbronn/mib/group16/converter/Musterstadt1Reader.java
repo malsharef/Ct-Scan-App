@@ -5,9 +5,17 @@ import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.*;
 
+/**
+ * Class that reads data formats of Musterstadt 1 hospital (.txt and .bin files)
+ */
 public class Musterstadt1Reader implements Reader {
+    /**
+     * Method that reads file and stores the information in a {@link PatientData} object
+     * @param file file to be read WITHOUT file ending
+     * @return instance of {@link PatientData} containing information from files
+     */
     public PatientData read(String file) {
-        PatientData patient = PatientData.getInstance();
+        PatientData patient = new PatientData();
         try (BufferedReader txtReader = new BufferedReader(new FileReader(file + ".txt"))) {
             HeaderFormatter.readHeader(txtReader);
             LoggerFactory.getLogger("console").printLog(LogState.INFO, file + ".txt successfully read.");
