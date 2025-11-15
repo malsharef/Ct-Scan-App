@@ -29,6 +29,8 @@ public class DefaultConverter implements Converter {
 
     /**
      * Main method to convert files depending on hospital name
+     * Musterstadt 1: Converts bin and txt file into ct
+     * Musterstadt 2: Converts ct file into bin and txt
      *
      * @param hospitalName needed to know in which format to convert file
      * @param fileName     file name WITHOUT file ending
