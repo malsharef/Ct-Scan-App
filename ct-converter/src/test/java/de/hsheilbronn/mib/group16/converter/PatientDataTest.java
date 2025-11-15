@@ -6,10 +6,19 @@ import javax.swing.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test class for {@link PatientData}
+ */
 class PatientDataTest {
 
+    /**
+     * Instance of {@link PatientData}
+     */
     PatientData patientData = new PatientData();
 
+    /**
+     * Tests whether Exception is thrown for weight above maximum limit
+     */
     @Test
     void testSetWeightLarge() {
 
@@ -20,6 +29,9 @@ class PatientDataTest {
 
     }
 
+    /**
+     * Tests whether Exception is thrown for weight under minimum limit
+     */
     @Test
     void testSetWeightZero() {
 
@@ -31,6 +43,9 @@ class PatientDataTest {
     }
 
 
+    /**
+     * Tests whether Exception is thrown for height under minimum limit
+     */
     @Test
     void testSetHeightZero() {
 
@@ -39,6 +54,9 @@ class PatientDataTest {
         });
     }
 
+    /**
+     * Tests whether Exception is thrown for height above maximum limit
+     */
     @Test
     void testSetHeightLarge() {
 
@@ -47,6 +65,9 @@ class PatientDataTest {
         });
     }
 
+    /**
+     * Tests whether Exception is thrown for dimensions being zero
+     */
     @Test
     void testSetDimensionsZero() {
         assertThrows(IllegalArgumentException.class, () -> {

@@ -6,8 +6,16 @@ import java.io.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Test class for {@link HeaderFormatter}
+ */
 class HeaderFormatterTest {
 
+    /**
+     * Tests basic functionality of writing and reading header
+     *
+     * @throws IOException for errors while reading/writing files using BufferedReader/Writer
+     */
     @Test
     void testWriteAndReadHeader() throws IOException {
         PatientData testPatient = new PatientData();

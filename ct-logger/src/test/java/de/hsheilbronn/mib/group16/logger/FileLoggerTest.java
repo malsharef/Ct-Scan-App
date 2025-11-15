@@ -9,10 +9,21 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test class for {@link FileLogger}
+ */
 class FileLoggerTest {
 
+    /**
+     * Instance of {@link FileLogger}
+     */
     FileLogger fileLogger = FileLogger.getFileLoggerInstance();
 
+    /**
+     * Tests file logging functionality by comparing expected and actual log entries.
+     *
+     * @throws IOException for errors while reading/writing files using BufferedReader/Writer
+     */
     @Test
     void testPrintLog() throws IOException {
 
@@ -27,6 +38,11 @@ class FileLoggerTest {
 
     }
 
+    /**
+     * Test clear log by checking if the log file is empty after clearing.
+     *
+     * @throws IOException for errors while reading/writing files using BufferedReader/Writer
+     */
     @Test
     void testClearLog() throws IOException {
         fileLogger.clearLog();
