@@ -29,8 +29,9 @@ public class DefaultConverter implements Converter {
 
     /**
      * Main method to convert files depending on hospital name
-     * @param hospitalName  needed to know in which format to convert file
-     * @param fileName      file name WITHOUT file ending
+     *
+     * @param hospitalName needed to know in which format to convert file
+     * @param fileName     file name WITHOUT file ending
      */
     public void convert(String hospitalName, String fileName) {
         if (fileName.endsWith(".ct") || fileName.endsWith(".bin") || fileName.endsWith(".txt")) {
@@ -39,10 +40,10 @@ public class DefaultConverter implements Converter {
         }
         switch (hospitalName.toLowerCase()) {
             case "musterstadt 1":
-                Musterstadt1Writer.getInstance().write(Musterstadt1Reader.getInstance().read(fileName),fileName);
+                Musterstadt1Writer.getInstance().write(Musterstadt1Reader.getInstance().read(fileName), fileName);
                 break;
             case "musterstadt 2":
-                Musterstadt2Writer.getInstance().write(Musterstadt2Reader.getInstance().read(fileName),fileName);
+                Musterstadt2Writer.getInstance().write(Musterstadt2Reader.getInstance().read(fileName), fileName);
                 break;
             default:
                 LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't recognize hospital name: " + hospitalName);

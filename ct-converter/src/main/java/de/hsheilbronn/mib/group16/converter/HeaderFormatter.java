@@ -22,7 +22,7 @@ public class HeaderFormatter {
      * If the file contains more information than specified, it prints a warn statement
      *
      * @param patient instance of {@link PatientData} to store information in
-     * @param reader instance of BufferedReader
+     * @param reader  instance of BufferedReader
      * @return the patient data stored in a {@link PatientData} object
      * @throws IOException if anything goes wrong while reading
      */

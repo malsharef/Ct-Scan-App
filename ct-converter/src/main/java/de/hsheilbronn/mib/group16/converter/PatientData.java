@@ -116,6 +116,7 @@ public class PatientData {
 
     /**
      * toString method that formats all PatientData information (without short array)
+     *
      * @return returns formatted String
      */
     @Override
