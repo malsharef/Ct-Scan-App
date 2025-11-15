@@ -1,37 +1,57 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import javax.swing.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 class PatientDataTest {
-    //Field values of type short[] - was not mocked since Mockito doesn't mock arrays
+
     PatientData patientData = new PatientData();
 
     @Test
-    void testSetWeight() {
-        patientData.setWeight(0);
+    void testSetWeightLarge() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            patientData.setWeight(1500);
+        });
+
     }
 
     @Test
-    void testSetHeight() {
-        patientData.setHeight(0);
+    void testSetWeightZero() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            patientData.setWeight(0);
+        });
+
+    }
+
+
+    @Test
+    void testSetHeightZero() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setHeight(0);
+        });
     }
 
     @Test
-    void testSetDimensions() {
-        patientData.setDimensions(0, 0, 0);
+    void testSetHeightLarge() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setHeight(800);
+        });
     }
 
     @Test
-    void testGetValues() {
-        short[] result = patientData.getValues();
-        Assertions.assertArrayEquals(new short[][][]{new short[][]{new short[]{(short) 0}}}, result);
-    }
-
-    @Test
-    void testToString() {
-        String result = patientData.toString();
-        Assertions.assertEquals("replaceMeWithExpectedResult", result);
+    void testSetDimensionsZero() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setDimensions(0, 0, 0);
+        });
     }
 }
 
