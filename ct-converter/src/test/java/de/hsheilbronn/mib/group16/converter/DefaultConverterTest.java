@@ -1,20 +1,16 @@
 package de.hsheilbronn.mib.group16.converter;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-public class DefaultConverterTest {
+class DefaultConverterTest {
+    DefaultConverter defaultConverter;
+
 
     @Test
     void testConvert() {
+        defaultConverter.convert("hospitalName", "fileName");
 
-    }
-
-    @Test
-    void testInvalidConvertInput() {
-    }
-
-    @Test
-    void testIOException() {
 
     }
 }
