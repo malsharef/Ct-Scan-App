@@ -38,10 +38,10 @@ public class PatientData {
     /**
      * Sets weight.
      *
-     * @param weight can't be less than 0 or greater than 1000
+     * @param weight can't be less than or 0 or greater than 1000
      */
     public void setWeight(int weight) {
-        if (weight < 0 || weight > 1000) {
+        if (weight <= 0 || weight > 1000) {
             throw new IllegalArgumentException("Weight must be between 0 and 1000kg.");
         }
         this.weight = weight;
@@ -54,10 +54,10 @@ public class PatientData {
     /**
      * Sets height.
      *
-     * @param height can't be less than 0 or greater than 500
+     * @param height can't be less than or 0 or greater than 500
      */
     public void setHeight(int height) {
-        if (height < 0 || height > 500) {
+        if (height <= 0 || height > 500) {
             throw new IllegalArgumentException("Height must be between 0 and 500cm.");
         }
         this.height = height;
@@ -116,6 +116,7 @@ public class PatientData {
 
     /**
      * toString method that formats all PatientData information (without short array)
+     *
      * @return returns formatted String
      */
     @Override

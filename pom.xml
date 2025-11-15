@@ -18,13 +18,13 @@
     <modelVersion>4.0.0</modelVersion>
 
 
-    <groupId> de.hsheilbronn.ctviewer </groupId>
+    <groupId>de.hsheilbronn.ctviewer</groupId>
     <artifactId>ctviewer_group16</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
         <module>ct-logger</module>
-        <module>ct-defaultConverter</module>
+        <module>ct-converter</module>
     </modules>
 
     <properties>

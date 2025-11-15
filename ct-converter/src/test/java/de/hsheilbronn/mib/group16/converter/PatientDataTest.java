@@ -2,26 +2,56 @@ package de.hsheilbronn.mib.group16.converter;
 
 import org.junit.jupiter.api.Test;
 
+import javax.swing.*;
 
-public class PatientDataTest {
+import static org.junit.jupiter.api.Assertions.*;
+
+class PatientDataTest {
+
+    PatientData patientData = new PatientData();
 
     @Test
-    void testSetAndGet() {
+    void testSetWeightLarge() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            patientData.setWeight(1500);
+        });
+
     }
 
     @Test
-    void testSetDimensionsCreatesArray() {
+    void testSetWeightZero() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            patientData.setWeight(0);
+        });
 
     }
 
+
     @Test
-    void testInvalidDimensions() {
+    void testSetHeightZero() {
 
-
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setHeight(0);
+        });
     }
 
     @Test
-    void testInvalidSet() {
+    void testSetHeightLarge() {
 
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setHeight(800);
+        });
+    }
+
+    @Test
+    void testSetDimensionsZero() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            patientData.setDimensions(0, 0, 0);
+        });
     }
 }
+

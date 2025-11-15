@@ -2,19 +2,21 @@ package de.hsheilbronn.mib.group16.converter;
 
 import org.junit.jupiter.api.Test;
 
-public class DefaultConverterTest {
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+class DefaultConverterTest {
+    DefaultConverter defaultConverter = DefaultConverter.getInstance();
+
 
     @Test
-    void testConvert() {
+    void testInputWithTxtEnding() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            defaultConverter.convert("Musterstadt 1", "dataViewer2.txt");
+
+        });
 
     }
 
-    @Test
-    void testInvalidConvertInput() {
-    }
 
-    @Test
-    void testIOException() {
-
-    }
 }
