@@ -20,8 +20,11 @@ class HeaderFormatterTest {
     void testWriteAndReadHeader() throws IOException {
         PatientData testPatient = new PatientData();
         testPatient.setName("Max Mustermann");
+        testPatient.setBirthdate("14.07.1999");
         testPatient.setHeight(180);
         testPatient.setWeight(80);
+        testPatient.setId("123123123");
+        testPatient.setDimensions(12, 10, 50);
 
 
         File tempFile = File.createTempFile("headerTest", ".txt");
@@ -33,7 +36,7 @@ class HeaderFormatterTest {
 
         PatientData readBack;
         try (BufferedReader reader = new BufferedReader(new FileReader(tempFile))) {
-            readBack = HeaderFormatter.readHeader(reader, new PatientData());
+            readBack = HeaderFormatter.readHeader(reader, testPatient);
         }
 
         assertEquals(testPatient, readBack);
