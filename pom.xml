@@ -26,6 +26,8 @@
         <module>ct-logger</module>
         <module>ct-converter</module>
         <module>ct-swing-ui</module>
+        <module>ct-swing-ui</module>
+        <module>ct-runtime</module>
     </modules>
 
     <properties>

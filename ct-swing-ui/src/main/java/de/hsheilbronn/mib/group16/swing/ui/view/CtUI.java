@@ -1,4 +1,4 @@
-package de.hsheilbronn.mib.group16.viewer.ctView;
+package de.hsheilbronn.mib.group16.swing.ui.view;
 
 import javax.swing.*;
 
