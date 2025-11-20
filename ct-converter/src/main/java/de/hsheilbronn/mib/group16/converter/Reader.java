@@ -1,7 +1,7 @@
 package de.hsheilbronn.mib.group16.converter;
 
 /**
- * interface for the Reader classes of different hospitals.
+ * interface for the de.hsheilbronn.mib.group16.converter.Reader classes of different hospitals.
  */
 public interface Reader {
     /**

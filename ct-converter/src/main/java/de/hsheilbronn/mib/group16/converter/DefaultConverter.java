@@ -4,7 +4,7 @@ import de.hsheilbronn.mib.group16.logger.LogState;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 /**
- * Default Converter class that implements {@link Converter}
+ * Default de.hsheilbronn.mib.group16.converter.Converter class that implements {@link Converter}
  */
 public class DefaultConverter implements Converter {
     private static DefaultConverter instance;
