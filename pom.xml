@@ -17,7 +17,6 @@
     </developers>
     <modelVersion>4.0.0</modelVersion>
 
-
     <groupId>de.hsheilbronn.ctviewer</groupId>
     <artifactId>ctviewer_group16</artifactId>
     <version>1.0-SNAPSHOT</version>
@@ -25,7 +24,6 @@
     <modules>
         <module>ct-logger</module>
         <module>ct-converter</module>
-        <module>ct-swing-ui</module>
         <module>ct-swing-ui</module>
         <module>ct-runtime</module>
     </modules>
