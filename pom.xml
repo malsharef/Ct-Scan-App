@@ -16,16 +16,14 @@
 
     </developers>
     <modelVersion>4.0.0</modelVersion>
-
-
     <groupId>de.hsheilbronn.ctviewer</groupId>
     <artifactId>ctviewer_group16</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
+
     <modules>
         <module>ct-logger</module>
         <module>ct-converter</module>
-        <module>ct-swing-ui</module>
         <module>ct-swing-ui</module>
         <module>ct-runtime</module>
     </modules>
@@ -52,6 +50,28 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.1.2</version>
+            </plugin>
+
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <transformers>
+                                <transformer implementation=
+                                                     "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>de.hsheilbronn.mib.group16.runtime.Main</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
