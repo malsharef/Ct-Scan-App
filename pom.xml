@@ -25,6 +25,7 @@
     <modules>
         <module>ct-logger</module>
         <module>ct-converter</module>
+        <module>ct-viewer</module>
     </modules>
 
     <properties>
