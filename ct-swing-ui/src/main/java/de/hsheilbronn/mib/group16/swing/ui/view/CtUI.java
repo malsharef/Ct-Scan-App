@@ -1,16 +1,123 @@
 package de.hsheilbronn.mib.group16.swing.ui.view;
 
 import javax.swing.*;
+import java.awt.*;
+import java.util.ResourceBundle;
 
 public class CtUI {
     private final JFrame frame;
+    private final JMenuItem loadMenuItem, saveMenuItem, saveAsMenuItem, quitMenuItem, clearMenuItem, englishMenuItem, germanMenuItem;
+    private final JLabel patientData, name, birthdate, weight, height, id, image, chooseView;
+    private final JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
+    private final JSlider slider;
+    private final JComboBox<String> viewBox;
 
-    public CtUI() {
+
+    public CtUI(ResourceBundle bundle) {
         // test
         this.frame = new JFrame("CT Viewer");
         frame.setSize(800, 600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        loadMenuItem = new JMenuItem(bundle.getString("load"));
+        saveMenuItem = new JMenuItem(bundle.getString("save"));
+        saveAsMenuItem = new JMenuItem(bundle.getString("saveAs"));
+        quitMenuItem = new JMenuItem(bundle.getString("quit"));
+        clearMenuItem = new JMenuItem(bundle.getString("clear"));
+        germanMenuItem = new JMenuItem(bundle.getString("german"));
+        englishMenuItem = new JMenuItem(bundle.getString("english"));
 
+        patientData = new JLabel(bundle.getString("patientData"));
+        name = new JLabel(bundle.getString("name"));
+        birthdate = new JLabel(bundle.getString("birthdate"));
+        weight = new JLabel(bundle.getString("weight"));
+        height = new JLabel(bundle.getString("height"));
+        id = new JLabel(bundle.getString("id"));
+        image = new JLabel(bundle.getString("image"));
+        chooseView = new JLabel(bundle.getString("chooseView"));
+
+        nameField = new JTextField();
+        birthdateField = new JTextField();
+        weightField = new JTextField();
+        heightField = new JTextField();
+        idField = new JTextField();
+        imageField = new JTextField();
+
+        slider = new JSlider(0, 256, 128);
+        String[] views = {bundle.getString("frontalView"), bundle.getString("sagittalView"), bundle.getString("horizontalView")};
+        viewBox = new JComboBox<>(views);
+
+        buildUI(bundle);
+    }
+
+    private void buildUI(ResourceBundle bundle) {
+        JMenuBar menuBar = new JMenuBar();
+
+        JMenu fileMenu = new JMenu(bundle.getString("file"));
+        JMenu otherMenu = new JMenu(bundle.getString("other"));
+        JMenu languageMenu = new JMenu(bundle.getString("changeLang"));
+
+        fileMenu.add(loadMenuItem);
+        fileMenu.add(saveMenuItem);
+        fileMenu.add(saveAsMenuItem);
+        fileMenu.add(clearMenuItem);
+
+        otherMenu.add(quitMenuItem);
+        languageMenu.add(englishMenuItem);
+        languageMenu.add(germanMenuItem);
+
+        menuBar.add(fileMenu);
+        menuBar.add(languageMenu);
+        menuBar.add(otherMenu);
+
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.WEST;
+
+        JPanel imagePanel = new JPanel();
+        mainPanel.add(imagePanel, gbc);
+
+        JPanel infoPanel = new JPanel();
+        infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
+        infoPanel.add(patientData);
+
+        JPanel patientPanel = new JPanel();
+        patientPanel.setLayout(new GridLayout(6, 2));
+        patientPanel.add(name);
+        patientPanel.add(nameField);
+        patientPanel.add(birthdate);
+        patientPanel.add(birthdateField);
+        patientPanel.add(weight);
+        patientPanel.add(weightField);
+        patientPanel.add(height);
+        patientPanel.add(heightField);
+        patientPanel.add(id);
+        patientPanel.add(idField);
+        patientPanel.add(image);
+        patientPanel.add(imageField);
+
+        infoPanel.add(patientPanel);
+
+        gbc.gridx = 1;
+        mainPanel.add(infoPanel, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        mainPanel.add(slider, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        JPanel viewPanel = new JPanel();
+        viewPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        viewPanel.add(chooseView);
+        viewPanel.add(viewBox);
+        mainPanel.add(viewPanel, gbc);
+
+        frame.setJMenuBar(menuBar);
+        frame.add(mainPanel);
+        frame.setVisible(true);
     }
 }
