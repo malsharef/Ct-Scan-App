@@ -28,6 +28,7 @@ public class CtUI {
         englishMenuItem = new JMenuItem(bundle.getString("english"));
 
         patientData = new JLabel(bundle.getString("patientData"));
+        patientData.setAlignmentX(Component.CENTER_ALIGNMENT);
         name = new JLabel(bundle.getString("name"));
         birthdate = new JLabel(bundle.getString("birthdate"));
         weight = new JLabel(bundle.getString("weight"));
@@ -73,8 +74,11 @@ public class CtUI {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.BOTH;
         gbc.gridx = 0;
         gbc.gridy = 0;
+        gbc.weightx = 0.7;
+        gbc.weighty = 1;
         gbc.anchor = GridBagConstraints.WEST;
 
         JPanel imagePanel = new JPanel();
@@ -83,9 +87,10 @@ public class CtUI {
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.add(patientData);
+        infoPanel.add(Box.createVerticalStrut(15));
 
         JPanel patientPanel = new JPanel();
-        patientPanel.setLayout(new GridLayout(6, 2));
+        patientPanel.setLayout(new GridLayout(6, 2, 5, 5));
         patientPanel.add(name);
         patientPanel.add(nameField);
         patientPanel.add(birthdate);
@@ -99,17 +104,26 @@ public class CtUI {
         patientPanel.add(image);
         patientPanel.add(imageField);
 
+        patientPanel.setMaximumSize(patientPanel.getPreferredSize());
         infoPanel.add(patientPanel);
 
         gbc.gridx = 1;
+        gbc.weightx = 0;
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.NONE;
         mainPanel.add(infoPanel, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 1;
+        gbc.weightx = 0.7;
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.BOTH;
         mainPanel.add(slider, gbc);
 
         gbc.gridx = 1;
         gbc.gridy = 1;
+        gbc.weightx = 0.3;
+        gbc.weighty = 0;
         JPanel viewPanel = new JPanel();
         viewPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         viewPanel.add(chooseView);
