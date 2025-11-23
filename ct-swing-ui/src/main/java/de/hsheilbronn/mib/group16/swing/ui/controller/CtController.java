@@ -17,9 +17,7 @@ public class CtController {
     }
 
 
-    /**
-     * initController method to put functionality into the Cryptor
-     */
+
     private void initController() {
         //clear output and input
         ctUI.getClearMenuItem().addActionListener(e -> {
