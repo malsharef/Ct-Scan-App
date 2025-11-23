@@ -1,7 +1,7 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
-import de.hsheilbronn.mib.group16.converter.PatientData;
+import de.hsheilbronn.mib.group16.api.PatientData;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,7 +42,7 @@ public class CtController {
                 try {
                     File selectedFile = chooser.getSelectedFile();
                     String filePath= selectedFile.getAbsolutePath();
-                    PatientData loadedData;
+                   // PatientData loadedData;
 
 
                 } catch (Exception exception) {

@@ -1,4 +1,4 @@
-package de.hsheilbronn.mib.group16.converter;
+package de.hsheilbronn.mib.group16.api;
 
 /**
  * Class that stores information from .ct, .txt and .bin files

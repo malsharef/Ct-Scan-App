@@ -1,5 +1,7 @@
 package de.hsheilbronn.mib.group16.converter;
 
+import de.hsheilbronn.mib.group16.api.PatientData;
+
 /**
  * interface for the de.hsheilbronn.mib.group16.converter.Writer classes of different hospitals
  */

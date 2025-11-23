@@ -27,6 +27,7 @@
         <module>ct-converter</module>
         <module>ct-swing-ui</module>
         <module>ct-runtime</module>
+        <module>ct-api</module>
     </modules>
 
     <properties>
@@ -43,6 +44,8 @@
             <version>5.10.0</version>
             <scope>test</scope>
         </dependency>
+
+
 
     </dependencies>
 
