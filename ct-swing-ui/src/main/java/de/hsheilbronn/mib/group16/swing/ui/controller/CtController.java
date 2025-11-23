@@ -77,7 +77,7 @@ public class CtController {
 
 //        //Shows About: Author and Version
 //        ctUI.getAboutMenuItem().addActionListener(e -> {
-//            JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Mariam Alsharef\nVersion: 1.0");
+//            JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Iman , Mariam Alsharef\nGroup 16\nVersion: 1.0");
 //
 //        });
     }
