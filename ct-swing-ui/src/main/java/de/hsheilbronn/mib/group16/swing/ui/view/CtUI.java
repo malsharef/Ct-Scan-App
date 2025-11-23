@@ -10,7 +10,7 @@ public class CtUI {
     private final JLabel patientData, name, birthdate, weight, height, id, image, chooseView;
     private final JSlider slider;
     private final JComboBox<String> viewBox;
-    private JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
+    private final JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
 
 
     public CtUI(ResourceBundle bundle) {
