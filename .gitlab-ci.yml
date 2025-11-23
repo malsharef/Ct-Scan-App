@@ -1,4 +1,4 @@
-image: openjdk:latest
+image:  maven:3-openjdk-8
 
 stages:          # List of stages for jobs, and their order of execution
   - build-and-test
