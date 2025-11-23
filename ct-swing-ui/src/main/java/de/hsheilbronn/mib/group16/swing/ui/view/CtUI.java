@@ -6,7 +6,7 @@ import java.util.ResourceBundle;
 
 public class CtUI {
     private final JFrame frame;
-    private final JMenuItem loadMenuItem, saveMenuItem, saveAsMenuItem, quitMenuItem, clearMenuItem, englishMenuItem, germanMenuItem;
+    private final JMenuItem loadMenuItem, saveMenuItem, saveAsMenuItem, quitMenuItem, clearMenuItem, englishMenuItem, germanMenuItem, aboutMenuItem;
     private final JLabel patientData, name, birthdate, weight, height, id, image, chooseView;
     private final JSlider slider;
     private final JComboBox<String> viewBox;
@@ -26,6 +26,7 @@ public class CtUI {
         clearMenuItem = new JMenuItem(bundle.getString("clear"));
         germanMenuItem = new JMenuItem(bundle.getString("german"));
         englishMenuItem = new JMenuItem(bundle.getString("english"));
+        aboutMenuItem = new JMenuItem(bundle.getString("about"));
 
         patientData = new JLabel(bundle.getString("patientData"));
         patientData.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -63,7 +64,9 @@ public class CtUI {
         fileMenu.add(saveAsMenuItem);
         fileMenu.add(clearMenuItem);
 
+        otherMenu.add(aboutMenuItem);
         otherMenu.add(quitMenuItem);
+
         languageMenu.add(englishMenuItem);
         languageMenu.add(germanMenuItem);
 
@@ -224,6 +227,9 @@ public class CtUI {
         this.weightField.setText(String.valueOf(weightField));
     }
 
+    public JMenuItem getAboutMenuItem() {
+        return aboutMenuItem;
+    }
 
     public void clearAllFields() {
         this.weightField.setText("");

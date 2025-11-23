@@ -11,7 +11,6 @@ public class CtController {
     CtUI ctUI;
 
     public CtController(CtUI ui) {
-
         this.ctUI = ui;
         initController();
     }
@@ -75,11 +74,11 @@ public class CtController {
             }
         });
 
-//        //Shows About: Author and Version
-//        ctUI.getAboutMenuItem().addActionListener(e -> {
-//            JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Iman , Mariam Alsharef\nGroup 16\nVersion: 1.0");
-//
-//        });
+        //Shows About: Author and Version
+        ctUI.getAboutMenuItem().addActionListener(e -> {
+            JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0");
+
+        });
     }
 
 }
