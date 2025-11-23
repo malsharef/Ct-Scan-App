@@ -40,6 +40,8 @@ public class CtController {
             int result = chooser.showOpenDialog(ctUI.getFrame());
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
+                    File selectedFile = chooser.getSelectedFile();
+                    String filePath= selectedFile.getAbsolutePath();
                     PatientData loadedData;
 
 
