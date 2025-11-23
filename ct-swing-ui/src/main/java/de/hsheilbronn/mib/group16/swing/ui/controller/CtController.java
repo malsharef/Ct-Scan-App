@@ -5,6 +5,7 @@ import de.hsheilbronn.mib.group16.converter.PatientData;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 public class CtController {
     CtUI ctUI;
@@ -35,7 +36,9 @@ public class CtController {
 
         //Open file into PatientData
         ctUI.getLoadMenuItem().addActionListener(e -> {
+
             JFileChooser chooser = new JFileChooser();
+            chooser.setCurrentDirectory(new File(System.getProperty(".")));
             int result = chooser.showOpenDialog(ctUI.getFrame());
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
@@ -52,6 +55,7 @@ public class CtController {
         // Save As File
         ctUI.getSaveMenuItem().addActionListener(e -> {
             JFileChooser chooser = new JFileChooser();
+            chooser.setCurrentDirectory(new File(System.getProperty(".")));
             if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
                 try {
                     PatientData editedPatient = new PatientData();
