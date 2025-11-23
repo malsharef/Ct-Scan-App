@@ -8,9 +8,9 @@ public class CtUI {
     private final JFrame frame;
     private final JMenuItem loadMenuItem, saveMenuItem, saveAsMenuItem, quitMenuItem, clearMenuItem, englishMenuItem, germanMenuItem;
     private final JLabel patientData, name, birthdate, weight, height, id, image, chooseView;
-    private  JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
     private final JSlider slider;
     private final JComboBox<String> viewBox;
+    private JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
 
 
     public CtUI(ResourceBundle bundle) {
@@ -140,7 +140,9 @@ public class CtUI {
         return birthdateField.getText();
     }
 
-
+    public void setBirthdateField(String birthdateField) {
+        this.birthdateField.setText(birthdateField);
+    }
 
     public JMenuItem getClearMenuItem() {
         return clearMenuItem;
@@ -158,21 +160,28 @@ public class CtUI {
         return germanMenuItem;
     }
 
-
     public int getHeightField() {
         return Integer.parseInt(heightField.getText());
     }
 
-
+    public void setHeightField(int heightField) {
+        this.heightField.setText(String.valueOf(heightField));
+    }
 
     public String getIdField() {
         return idField.getText();
     }
 
-
+    public void setIdField(String idField) {
+        this.idField.setText(idField);
+    }
 
     public String getImageField() {
         return imageField.getText();
+    }
+
+    public void setImageField(String imageField) {
+        this.imageField.setText(imageField);
     }
 
     public JMenuItem getLoadMenuItem() {
@@ -183,6 +192,9 @@ public class CtUI {
         return nameField.getText();
     }
 
+    public void setNameField(String nameField) {
+        this.nameField.setText(nameField);
+    }
 
     public JMenuItem getQuitMenuItem() {
         return quitMenuItem;
@@ -204,42 +216,23 @@ public class CtUI {
         return viewBox;
     }
 
-
-
     public int getWeightField() {
         return Integer.parseInt(weightField.getText());
-    }
-
-    public void setBirthdateField(String birthdateField) {
-        this.birthdateField.setText(birthdateField);
-    }
-
-    public void setHeightField(int heightField) {
-        this.heightField.setText(String.valueOf(heightField));
-    }
-
-    public void clearHeightField() {
-        this.weightField.setText("");
-    }
-
-    public void setIdField(String idField) {
-        this.idField.setText(idField);
-    }
-
-    public void setImageField(String imageField) {
-        this.imageField.setText(imageField);
-    }
-
-    public void setNameField(String nameField) {
-        this.nameField.setText(nameField);
     }
 
     public void setWeightField(int weightField) {
         this.weightField.setText(String.valueOf(weightField));
     }
 
-    public void clearWeightField() {
+
+    public void clearAllFields() {
         this.weightField.setText("");
+        this.heightField.setText("");
+        this.setBirthdateField("");
+        this.setIdField("");
+        this.setImageField("");
+        this.setNameField("");
+
     }
 }
 

@@ -22,12 +22,7 @@ public class CtController {
     private void initController() {
         //clear output and input
         ctUI.getClearMenuItem().addActionListener(e -> {
-            ctUI.setNameField("");
-            ctUI.setBirthdateField("");
-            ctUI.clearHeightField();
-            ctUI.clearWeightField();
-            ctUI.setIdField("");
-            ctUI.setImageField("");
+         ctUI.clearAllFields();
 
         });
 
