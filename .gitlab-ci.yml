@@ -1,3 +1,7 @@
+image: openjdk:23-jdk-slim
+before_script:
+  # Installiere Maven, da es im reinen OpenJDK-Image fehlt
+  - apt-get update && apt-get install -y maven
 
 stages:          # List of stages for jobs, and their order of execution
   - build-and-test
