@@ -31,8 +31,23 @@
     </modules>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+       <copyright.year>2022</copyright.year>
+        <java.source>17</java.source>
+        <java.target>17</java.target>
+
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.build.resourceEncoding>UTF-8</project.build.resourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compile.encoding>UTF-8</maven.compile.encoding>
+        <maven.compiler.target>${java.target}</maven.compiler.target>
+
+        <version.junit.jupiter>5.9.1</version.junit.jupiter>
+
+        <version.plugin.maven.compiler>3.10.1</version.plugin.maven.compiler>
+        <version.plugin.maven.javadoc>3.4.1</version.plugin.maven.javadoc>
+        <version.plugin.maven.surefire>3.0.0-M5</version.plugin.maven.surefire>
+        <version.plugin.maven.shade>3.4.0</version.plugin.maven.shade>
+
     </properties>
 
 
