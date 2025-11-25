@@ -11,13 +11,6 @@ build-job:       # This job runs in the build stage and saves sources and javado
     - echo "Building and testing the application..."
     - mvn compile
     - echo "Build and test completed successfully."
-  artifacts:
-    when: on_success
-    paths:
-      - "**/target/classes/"
-      - "**/target/*-sources.jar"
-      - "**/target/*-javadoc.jar"
-    expire_in: 1 day
 
 
 test-job:       # This job runs in the build stage and saves sources and javadoc artifacts 
@@ -32,7 +25,7 @@ test-job:       # This job runs in the build stage and saves sources and javadoc
     when: on_success
     reports: 
       junit:
-      - target/surefire-reports/**/*.xml
+      - "target/surefire-reports/**/*.xml"
     expire_in: 1 day
     
 
@@ -49,6 +42,9 @@ package-job:      # This job runs in the packaging stage.
     when: on_success
     paths:
       - "**/target/*.jar"
+      - "**/target/classes/"
+      - "**/target/*-sources.jar"
+      - "**/target/*-javadoc.jar"
    
     expire_in: 1 day
       
