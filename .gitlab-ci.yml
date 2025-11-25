@@ -1,14 +1,15 @@
 image: registry.it.hs-heilbronn.de/it/development/git-runners/itadmin-openjdk17_repo-hhnit:latest
 
 stages:          # List of stages for jobs, and their order of execution
-  - build-and-test
+  - build
+  - test
   - package
 
-build-and-test-job:       # This job runs in the build stage and saves sources and javadoc artifacts 
-  stage: build-and-test
+build-job:       # This job runs in the build stage and saves sources and javadoc artifacts 
+  stage: build
   script:
     - echo "Building and testing the application..."
-    - mvn clean install -B
+    - mvn compile
     - echo "Build and test completed successfully."
   artifacts:
     when: on_success
@@ -16,6 +17,19 @@ build-and-test-job:       # This job runs in the build stage and saves sources a
       - "**/target/classes/"
       - "**/target/*-sources.jar"
       - "**/target/*-javadoc.jar"
+    expire_in: 1 day
+
+
+test-job:       # This job runs in the build stage and saves sources and javadoc artifacts 
+  stage: test
+  dependencies:
+    - build-job
+  script:
+    - echo "Testing the application..."
+    - mvn test
+    - echo "Test completed successfully."
+  artifacts:
+    when: on_success
     reports: 
       junit:
       - target/surefire-reports/**/*.xml
@@ -26,7 +40,8 @@ build-and-test-job:       # This job runs in the build stage and saves sources a
 package-job:      # This job runs in the packaging stage.
   stage: package  # packages everything into jar file
   dependencies:
-    - build-and-test-job
+    - build-job
+    - test-job
   script:
     - mvn package
     - echo "Packaging completed successfully."
