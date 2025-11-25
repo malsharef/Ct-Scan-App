@@ -47,7 +47,7 @@ public class CtUI {
 
         slider = new JSlider(0, 256, 128);
         String[] views = {bundle.getString("frontalView"), bundle.getString("sagittalView"), bundle.getString("horizontalView")};
-        viewBox = new JComboBox<>(views);
+        viewBox = new JComboBox<String>(views);
 
         buildUI(bundle);
     }

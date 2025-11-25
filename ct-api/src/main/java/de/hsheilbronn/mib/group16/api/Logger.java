@@ -1,4 +1,4 @@
-package de.hsheilbronn.mib.group16.logger;
+package de.hsheilbronn.mib.group16.api;
 
 /**
  * Represents a generic logging interface for outputting log messages.

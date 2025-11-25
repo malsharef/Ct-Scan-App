@@ -15,7 +15,7 @@ class HeaderFormatterTest {
     /**
      * Tests basic functionality of writing and reading header
      *
-     * @throws IOException for errors while reading/writing files using BufferedReader/de.hsheilbronn.mib.group16.converter.Writer
+     * @throws IOException for errors while reading/writing files using BufferedReader/de.hsheilbronn.mib.group16.api.Writer
      */
     @Test
     void testWriteAndReadHeader() throws IOException {

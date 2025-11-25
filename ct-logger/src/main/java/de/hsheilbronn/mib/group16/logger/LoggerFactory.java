@@ -1,4 +1,5 @@
 package de.hsheilbronn.mib.group16.logger;
+import de.hsheilbronn.mib.group16.api.Logger;
 
 /**
  *  A factory class for creating and managing {@link Logger} instances.
