@@ -1,6 +1,6 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.api.PatientData;
+import de.hsheilbronn.mib.group16.api.Patient;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
@@ -35,7 +35,7 @@ class HeaderFormatterTest {
         }
 
 
-        PatientData readBack;
+        Patient readBack;
         try (BufferedReader reader = new BufferedReader(new FileReader(tempFile))) {
             readBack = HeaderFormatter.readHeader(reader, testPatient);
         }

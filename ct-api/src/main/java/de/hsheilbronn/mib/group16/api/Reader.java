@@ -5,10 +5,10 @@ package de.hsheilbronn.mib.group16.api;
  */
 public interface Reader {
     /**
-     * Method that enables reading a file and storing it in an object of {@link PatientData}
+     * Method that enables reading a file and storing it in an object of {@link Patient}
      *
      * @param fileName file to be read WITHOUT file ending
-     * @return instance of {@link PatientData} that contains information of file
+     * @return instance of {@link Patient} that contains information of file
      */
-    PatientData read(String fileName);
+    Patient read(String fileName);
 }

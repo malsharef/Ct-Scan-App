@@ -1,10 +1,9 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
-import de.hsheilbronn.mib.group16.api.PatientData;
+import de.hsheilbronn.mib.group16.converter.PatientData;
 
 import javax.swing.*;
-import java.awt.*;
 import java.io.File;
 
 public class CtController {

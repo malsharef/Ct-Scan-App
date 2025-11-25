@@ -1,6 +1,5 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.api.PatientData;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,6 +1,5 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.api.PatientData;
 import de.hsheilbronn.mib.group16.api.Reader;
 import de.hsheilbronn.mib.group16.api.LogState;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;

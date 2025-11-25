@@ -1,9 +1,11 @@
-package de.hsheilbronn.mib.group16.api;
+package de.hsheilbronn.mib.group16.converter;
+
+import de.hsheilbronn.mib.group16.api.Patient;
 
 /**
  * Class that stores information from .ct, .txt and .bin files
  */
-public class PatientData {
+public class PatientData implements Patient {
     private String name;
     private String birthdate;
     private int weight;

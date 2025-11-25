@@ -5,10 +5,10 @@ package de.hsheilbronn.mib.group16.api;
  */
 public interface Writer {
     /**
-     * Writes a file using the information from a {@link PatientData} object
+     * Writes a file using the information from a {@link Patient} object
      *
-     * @param patient instance of {@link PatientData} containing all information for the file
+     * @param patient instance of {@link Patient} containing all information for the file
      * @param file    name of the file to be written
      */
-    void write(PatientData patient, String file);
+    void write(Patient patient, String file);
 }

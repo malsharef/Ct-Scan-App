@@ -1,6 +1,6 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.api.PatientData;
+import de.hsheilbronn.mib.group16.api.Patient;
 import de.hsheilbronn.mib.group16.api.Writer;
 import de.hsheilbronn.mib.group16.api.LogState;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
@@ -39,7 +39,7 @@ public class Musterstadt1Writer implements Writer {
      *
      * @param file name of the file that is going to be written WITHOUT any ending
      */
-    public void write(PatientData patient, String file) {
+    public void write(Patient patient, String file) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file + ".ct"))) {
             writer.write(patient.toString());
             writer.newLine();
