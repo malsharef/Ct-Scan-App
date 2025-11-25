@@ -31,9 +31,10 @@
     </modules>
 
     <properties>
-       <copyright.year>2022</copyright.year>
-        <java.source>17</java.source>
-        <java.target>17</java.target>
+
+        <copyright.year>2022</copyright.year>
+        <maven.compiler.source>17</maven.compiler.source> 
+        <maven.compiler.target>17</maven.compiler.target>
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.build.resourceEncoding>UTF-8</project.build.resourceEncoding>
