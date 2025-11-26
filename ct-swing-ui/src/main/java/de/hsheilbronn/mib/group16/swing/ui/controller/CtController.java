@@ -50,7 +50,7 @@ public class CtController {
 
                         m2Reader.read(fileNameNoEnding);
 
-                    } else if (chooser.getSelectedFiles().length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))){
+                    } else if (chooser.getSelectedFiles().length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
                         Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
                         File txtFile = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
                         File binFile = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
@@ -60,7 +60,7 @@ public class CtController {
                         assert binFile != null;
                         m1Reader.read(binFile.getName().replace(".bin", ""));
 
-                    } else{
+                    } else {
                         throw new IllegalArgumentException("Wrong file or file is null");
                     }
 
@@ -73,6 +73,7 @@ public class CtController {
         });
 
         // Save As File
+        //Needs two separate Buttons eg save to Musterstadt 1 and Musterstadt 2 or msg dialog?
         ctUI.getSaveMenuItem().addActionListener(e -> {
             JFileChooser chooser = new JFileChooser();
             chooser.setCurrentDirectory(new File(System.getProperty(".")));
@@ -85,6 +86,8 @@ public class CtController {
                     editedPatient.setWeight(ctUI.getWeightField());
                     editedPatient.setName(ctUI.getNameField());
                     editedPatient.setImageId(ctUI.getImageField());
+
+
 
 
                 } catch (Exception exception) {
