@@ -1,7 +1,9 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
-import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
+import de.hsheilbronn.mib.group16.converter.Musterstadt1Reader;
+import de.hsheilbronn.mib.group16.converter.Musterstadt2Reader;
 import de.hsheilbronn.mib.group16.converter.PatientData;
+import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.io.File;
@@ -15,11 +17,10 @@ public class CtController {
     }
 
 
-
     private void initController() {
         //clear output and input
         ctUI.getClearMenuItem().addActionListener(e -> {
-         ctUI.clearAllFields();
+            ctUI.clearAllFields();
 
         });
 
@@ -30,17 +31,36 @@ public class CtController {
 
         });
 
+
         //Open file into PatientData
         ctUI.getLoadMenuItem().addActionListener(e -> {
 
             JFileChooser chooser = new JFileChooser();
             chooser.setCurrentDirectory(new File(System.getProperty(".")));
+            chooser.setMultiSelectionEnabled(true);
+
             int result = chooser.showOpenDialog(ctUI.getFrame());
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
-                    File selectedFile = chooser.getSelectedFile();
-                    String filePath= selectedFile.getAbsolutePath();
-                   // PatientData loadedData;
+                    String fileName = chooser.getName();
+
+                    if (chooser.getSelectedFiles().length == 1 && fileName.endsWith(".ct")) {
+                        Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
+                        String fileNameNoEnding = fileName.replace(".ct", "");
+
+                        m2Reader.read(fileNameNoEnding);
+
+                    } else if (chooser.getSelectedFiles().length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))){
+                        Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
+                        File txtFile = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
+                        File binFile = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
+
+                        m1Reader.read(txtFile.getName().replace(".txt", ""));
+                        m1Reader.read(binFile.getName().replace(".bin", ""));
+
+                    } else{
+                        throw new IllegalArgumentException("Wrong file");
+                    }
 
 
                 } catch (Exception exception) {
@@ -65,8 +85,6 @@ public class CtController {
                     editedPatient.setImageId(ctUI.getImageField());
 
 
-                    //java.nio.file.Files.writeString(chooser.getSelectedFile().toPath(), ctUI.());
-
                 } catch (Exception exception) {
                     JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 }
@@ -79,5 +97,17 @@ public class CtController {
 
         });
     }
+
+    private File findFileWithXEnding(File[] files, String extension) {
+        extension = extension.toLowerCase();
+
+        for (File file : files) {
+            if (file.getName().toLowerCase().endsWith(extension)) {
+                return file;
+            }
+        }
+        return null;
+    }
+
 
 }
