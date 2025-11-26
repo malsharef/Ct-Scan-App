@@ -55,11 +55,13 @@ public class CtController {
                         File txtFile = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
                         File binFile = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
 
+                        assert txtFile != null;
                         m1Reader.read(txtFile.getName().replace(".txt", ""));
+                        assert binFile != null;
                         m1Reader.read(binFile.getName().replace(".bin", ""));
 
                     } else{
-                        throw new IllegalArgumentException("Wrong file");
+                        throw new IllegalArgumentException("Wrong file or file is null");
                     }
 
 
