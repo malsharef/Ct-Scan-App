@@ -10,6 +10,10 @@ import java.util.ResourceBundle;
 
 public class CtController {
     CtUI ctUI;
+    private int fileOpened = 0;
+    private String currentFileName;
+
+
 
     public CtController(CtUI ui) {
         this.ctUI = ui;
@@ -55,22 +59,24 @@ public class CtController {
             JFileChooser chooser = new JFileChooser();
             chooser.setCurrentDirectory(new File(System.getProperty(".")));
             chooser.setMultiSelectionEnabled(true);
-
+            File[] selectedFiles = chooser.getSelectedFiles();
             int result = chooser.showOpenDialog(ctUI.getFrame());
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
                     String fileName = chooser.getName();
-
-                    if (chooser.getSelectedFiles().length == 1 && fileName.endsWith(".ct")) {
+                    currentFileName = fileName;
+                    if (selectedFiles.length == 1 && fileName.endsWith(".ct")) {
                         Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
                         String fileNameNoEnding = fileName.replace(".ct", "");
-
                         m2Reader.read(fileNameNoEnding);
+                        fileOpened = 1;
 
-                    } else if (chooser.getSelectedFiles().length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
+                    } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
                         Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
                         File txtFile = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
                         File binFile = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
+                        fileOpened = 2;
+
 
                         assert txtFile != null;
                         m1Reader.read(txtFile.getName().replace(".txt", ""));
@@ -80,8 +86,6 @@ public class CtController {
                     } else {
                         throw new IllegalArgumentException("Wrong file or file is null");
                     }
-
-
                 } catch (Exception exception) {
                     JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 }
@@ -89,27 +93,20 @@ public class CtController {
 
         });
 
-        // Save As File
-        //Needs two separate Buttons eg save to Musterstadt 1 and Musterstadt 2 or msg dialog?
-//        ctUI.getSaveMenuItem().addActionListener(e -> {
-//            JFileChooser chooser = new JFileChooser();
-//            chooser.setCurrentDirectory(new File(System.getProperty(".")));
-//            if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-//                try {
-//                    PatientData editedPatient = new PatientData();
-//                    editedPatient.setId(ctUI.getIdField());
-//                    editedPatient.setBirthdate(ctUI.getBirthdateField());
-//                    editedPatient.setHeight(ctUI.getHeightField());
-//                    editedPatient.setWeight(ctUI.getWeightField());
-//                    editedPatient.setName(ctUI.getNameField());
-//                    editedPatient.setImageId(ctUI.getImageField());
-//                } catch (Exception exception) {
-//                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-//                }
-//            }
-//        });
-
         ctUI.getSaveMenuItem().addActionListener(e -> {
+            if (fileOpened == 1) {
+                Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
+                m2writer.write(editedPatient, currentFileName  );
+
+            } else if (fileOpened == 2) {
+                Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
+                m1writer.write(editedPatient, currentFileName );
+            }
+
+
+
+
+
 
         });
 
@@ -120,39 +117,29 @@ public class CtController {
                     bundle.getString("saveAs"), bundle.getString("saveAs"),
                     JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
 
-            if (result == 0) {
+
+            if (result == 0) { //bin/txt
                 JFileChooser chooser = new JFileChooser();
                 chooser.setCurrentDirectory(new File(System.getProperty(".")));
-
-
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-
                     try {
-
                         Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
                         m1Writer.write(editedPatient, chooser.getName());
-
-
                     } catch (Exception exception) {
                     }
-
                 }
-            } else if (result == 1) {
+
+
+            } else if (result == 1) { //ct
                 JFileChooser chooser = new JFileChooser();
                 chooser.setCurrentDirectory(new File(System.getProperty(".")));
 
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
                     try {
-
                         Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
                         m2Writer.write(editedPatient, chooser.getName());
-
-
                     } catch (Exception exception) {
-
                     }
-
-
                 }
             }
         });
