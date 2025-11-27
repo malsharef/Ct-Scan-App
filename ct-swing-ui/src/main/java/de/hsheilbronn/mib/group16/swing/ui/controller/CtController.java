@@ -40,12 +40,6 @@ public class CtController {
 
         });
 
-        //Close the application
-        ctUI.getQuitMenuItem().addActionListener(e -> {
-            System.exit(0);
-
-        });
-
 
         //Open file into PatientData
         ctUI.getLoadMenuItem().addActionListener(e -> {
@@ -127,7 +121,6 @@ public class CtController {
                     try {
 
 
-
                     } catch (Exception exception) {
                     }
 
@@ -155,6 +148,13 @@ public class CtController {
             JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0");
 
         });
+
+        //Close the application
+        ctUI.getQuitMenuItem().addActionListener(e -> {
+            System.exit(0);
+
+        });
+
     }
 
     private File findFileWithXEnding(File[] files, String extension) {
