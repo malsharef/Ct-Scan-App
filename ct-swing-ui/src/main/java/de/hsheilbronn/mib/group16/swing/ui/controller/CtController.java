@@ -2,7 +2,6 @@ package de.hsheilbronn.mib.group16.swing.ui.controller;
 
 import de.hsheilbronn.mib.group16.converter.Musterstadt1Reader;
 import de.hsheilbronn.mib.group16.converter.Musterstadt2Reader;
-import de.hsheilbronn.mib.group16.converter.PatientData;
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
@@ -74,27 +73,61 @@ public class CtController {
 
         // Save As File
         //Needs two separate Buttons eg save to Musterstadt 1 and Musterstadt 2 or msg dialog?
+//        ctUI.getSaveMenuItem().addActionListener(e -> {
+//            JFileChooser chooser = new JFileChooser();
+//            chooser.setCurrentDirectory(new File(System.getProperty(".")));
+//            if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+//                try {
+//                    PatientData editedPatient = new PatientData();
+//                    editedPatient.setId(ctUI.getIdField());
+//                    editedPatient.setBirthdate(ctUI.getBirthdateField());
+//                    editedPatient.setHeight(ctUI.getHeightField());
+//                    editedPatient.setWeight(ctUI.getWeightField());
+//                    editedPatient.setName(ctUI.getNameField());
+//                    editedPatient.setImageId(ctUI.getImageField());
+//                } catch (Exception exception) {
+//                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+//                }
+//            }
+//        });
+
+
         ctUI.getSaveMenuItem().addActionListener(e -> {
-            JFileChooser chooser = new JFileChooser();
-            chooser.setCurrentDirectory(new File(System.getProperty(".")));
-            if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-                try {
-                    PatientData editedPatient = new PatientData();
-                    editedPatient.setId(ctUI.getIdField());
-                    editedPatient.setBirthdate(ctUI.getBirthdateField());
-                    editedPatient.setHeight(ctUI.getHeightField());
-                    editedPatient.setWeight(ctUI.getWeightField());
-                    editedPatient.setName(ctUI.getNameField());
-                    editedPatient.setImageId(ctUI.getImageField());
+            String[] options = {""};
+            int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
+                    "Save file as: ", "Save", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
+                    null, options, options[0]);
+
+            if (result == 0) {
+                JFileChooser chooser = new JFileChooser();
+                chooser.setCurrentDirectory(new File(System.getProperty(".")));
+
+                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+
+                    try {
 
 
+                    } catch (Exception exception) {
+                    }
+
+                }
+            } else if (result == 1) {
+                JFileChooser chooser = new JFileChooser();
+                chooser.setCurrentDirectory(new File(System.getProperty(".")));
+
+                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+                    try {
 
 
-                } catch (Exception exception) {
-                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    } catch (Exception exception) {
+
+                    }
+
+
                 }
             }
         });
+
 
         //Shows About: Author and Version
         ctUI.getAboutMenuItem().addActionListener(e -> {
