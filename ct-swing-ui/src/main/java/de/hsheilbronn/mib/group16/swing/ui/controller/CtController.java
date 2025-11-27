@@ -91,12 +91,14 @@ public class CtController {
 //            }
 //        });
 
-
         ctUI.getSaveMenuItem().addActionListener(e -> {
-            String[] options = {""};
+
+        });
+
+        ctUI.getSaveAsMenuItem().addActionListener(e -> {
+            String[] options = {"Musterstadt 1 (bin/txt)", "Musterstadt 2 (ct)"};
             int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
-                    "Save file as: ", "Save", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE,
-                    null, options, options[0]);
+                    "Save file as: ", "Save as", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null , options, options[0]);
 
             if (result == 0) {
                 JFileChooser chooser = new JFileChooser();
