@@ -1,7 +1,6 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
-import de.hsheilbronn.mib.group16.converter.Musterstadt1Reader;
-import de.hsheilbronn.mib.group16.converter.Musterstadt2Reader;
+import de.hsheilbronn.mib.group16.converter.*;
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
@@ -19,6 +18,15 @@ public class CtController {
 
 
     private void initController() {
+        PatientData editedPatient = new PatientData();
+        editedPatient.setId(ctUI.getIdField());
+        editedPatient.setBirthdate(ctUI.getBirthdateField());
+        editedPatient.setHeight(ctUI.getHeightField());
+        editedPatient.setWeight(ctUI.getWeightField());
+        editedPatient.setName(ctUI.getNameField());
+        editedPatient.setImageId(ctUI.getImageField());
+
+
         //clear output and input
         ctUI.getClearMenuItem().addActionListener(e -> {
             ctUI.clearAllFields();
@@ -116,9 +124,13 @@ public class CtController {
                 JFileChooser chooser = new JFileChooser();
                 chooser.setCurrentDirectory(new File(System.getProperty(".")));
 
+
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
 
                     try {
+
+                        Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
+                        m1Writer.write(editedPatient, chooser.getName());
 
 
                     } catch (Exception exception) {
@@ -131,6 +143,9 @@ public class CtController {
 
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
                     try {
+
+                        Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
+                        m2Writer.write(editedPatient, chooser.getName());
 
 
                     } catch (Exception exception) {
