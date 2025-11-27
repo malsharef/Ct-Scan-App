@@ -6,6 +6,8 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.io.File;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class CtController {
     CtUI ctUI;
@@ -23,6 +25,20 @@ public class CtController {
 
         });
 
+
+        ctUI.getEnglishMenuItem().addActionListener(e -> {
+
+            ResourceBundle labels = ResourceBundle.getBundle("CustomerBundle", Locale.ENGLISH);
+
+
+        });
+
+        ctUI.getGermanMenuItem().addActionListener(e -> {
+
+            ResourceBundle labels = ResourceBundle.getBundle("CustomerBundle", Locale.GERMANY);
+
+
+        });
 
         //Close the application
         ctUI.getQuitMenuItem().addActionListener(e -> {
@@ -96,9 +112,11 @@ public class CtController {
         });
 
         ctUI.getSaveAsMenuItem().addActionListener(e -> {
+            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle_en.properties"); //?
             String[] options = {"Musterstadt 1 (bin/txt)", "Musterstadt 2 (ct)"};
             int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
-                    "Save file as: ", "Save as", JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null , options, options[0]);
+                    bundle.getString("saveAs"), bundle.getString("saveAs"),
+                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
 
             if (result == 0) {
                 JFileChooser chooser = new JFileChooser();
@@ -107,6 +125,7 @@ public class CtController {
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
 
                     try {
+
 
 
                     } catch (Exception exception) {
