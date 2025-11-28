@@ -2,10 +2,12 @@ package de.hsheilbronn.mib.group16.swing.ui.view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class CtUI {
     private final JFrame frame;
+    private final JMenu fileMenu, otherMenu, languageMenu;
     private final JMenuItem loadMenuItem, saveMenuItem, saveAsMenuItem, quitMenuItem, clearMenuItem, englishMenuItem, germanMenuItem, aboutMenuItem;
     private final JLabel patientData, name, birthdate, weight, height, id, image, chooseView;
     private final JSlider slider;
@@ -18,6 +20,10 @@ public class CtUI {
         this.frame = new JFrame("CT Viewer");
         frame.setSize(800, 600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        fileMenu = new JMenu(bundle.getString("file"));
+        otherMenu = new JMenu(bundle.getString("other"));
+        languageMenu = new JMenu(bundle.getString("changeLang"));
 
         loadMenuItem = new JMenuItem(bundle.getString("load"));
         saveMenuItem = new JMenuItem(bundle.getString("save"));
@@ -54,10 +60,6 @@ public class CtUI {
 
     private void buildUI(ResourceBundle bundle) {
         JMenuBar menuBar = new JMenuBar();
-
-        JMenu fileMenu = new JMenu(bundle.getString("file"));
-        JMenu otherMenu = new JMenu(bundle.getString("other"));
-        JMenu languageMenu = new JMenu(bundle.getString("changeLang"));
 
         fileMenu.add(loadMenuItem);
         fileMenu.add(saveMenuItem);
@@ -240,6 +242,32 @@ public class CtUI {
         this.setNameField("");
 
     }
+
+    public void updateLocale(ResourceBundle labels) {
+
+        fileMenu.setText(labels.getString("file"));
+        otherMenu.setText(labels.getString("other"));
+        languageMenu.setText(labels.getString("changeLang"));
+
+        loadMenuItem.setText(labels.getString("load"));
+        saveMenuItem.setText(labels.getString("save"));
+        saveAsMenuItem.setText(labels.getString("saveAs"));
+        quitMenuItem.setText(labels.getString("quit"));
+        clearMenuItem.setText(labels.getString("clear"));
+        germanMenuItem.setText(labels.getString("german"));
+        englishMenuItem.setText(labels.getString("english"));
+        aboutMenuItem.setText(labels.getString("about"));
+
+        patientData.setText(labels.getString("patientData"));
+        name.setText(labels.getString("name"));
+        birthdate.setText(labels.getString("birthdate"));
+        weight.setText(labels.getString("weight"));
+        height.setText(labels.getString("height"));
+        id.setText(labels.getString("id"));
+        image.setText(labels.getString("image"));
+        chooseView.setText(labels.getString("chooseView"));
+    }
+
 }
 
 
