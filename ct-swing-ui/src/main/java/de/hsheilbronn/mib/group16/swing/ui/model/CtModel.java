@@ -1,7 +1,5 @@
 package de.hsheilbronn.mib.group16.swing.ui.model;
 
-import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
-
 import de.hsheilbronn.mib.group16.api.LogState;
 import de.hsheilbronn.mib.group16.converter.*;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
@@ -20,7 +18,7 @@ public class CtModel {
     private String currentFileName;
     private PatientData editedPatient;
     private PatientData currentPatient;
-    private ResourceBundle labels;
+    private final ResourceBundle labels;
 
     public CtModel() {
         labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
@@ -78,13 +76,7 @@ public class CtModel {
 
 
     public void saveAsFile() {
-        editedPatient = new PatientData();
-        editedPatient.setId(ctUI.getIdField());
-        editedPatient.setBirthdate(ctUI.getBirthdateField());
-        editedPatient.setHeight(ctUI.getHeightField());
-        editedPatient.setWeight(ctUI.getWeightField());
-        editedPatient.setName(ctUI.getNameField());
-        editedPatient.setImageId(ctUI.getImageField());
+        editedPatient = getEditedPatient();
 
 
         JFileChooser chooser = new JFileChooser();
@@ -124,63 +116,68 @@ public class CtModel {
     }
 
 
-        public void saveFile () {
-            editedPatient = new PatientData();
-            editedPatient.setId(ctUI.getIdField());
-            editedPatient.setBirthdate(ctUI.getBirthdateField());
-            editedPatient.setHeight(ctUI.getHeightField());
-            editedPatient.setWeight(ctUI.getWeightField());
-            editedPatient.setName(ctUI.getNameField());
-            editedPatient.setImageId(ctUI.getImageField());
+    public void saveFile() {
+        editedPatient = getEditedPatient();
 
 
-            if (fileOpened == 1) {
-                Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
-                m2writer.write(editedPatient, currentFileName);
+        if (fileOpened == 1) {
+            Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
+            m2writer.write(editedPatient, currentFileName);
 
-            } else if (fileOpened == 2) {
-                Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
-                m1writer.write(editedPatient, currentFileName);
+        } else if (fileOpened == 2) {
+            Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
+            m1writer.write(editedPatient, currentFileName);
+        }
+    }
+
+
+    private PatientData getEditedPatient() {
+        editedPatient = new PatientData();
+        editedPatient.setId(ctUI.getIdField());
+        editedPatient.setBirthdate(ctUI.getBirthdateField());
+        editedPatient.setHeight(ctUI.getHeightField());
+        editedPatient.setWeight(ctUI.getWeightField());
+        editedPatient.setName(ctUI.getNameField());
+        editedPatient.setImageId(ctUI.getImageField());
+        return editedPatient;
+    }
+    private void updateFields() {
+
+        ctUI.setNameField(currentPatient.getName());
+        ctUI.setIdField(currentPatient.getId());
+        ctUI.setImageField(currentPatient.getImageId());
+        ctUI.setBirthdateField(currentPatient.getBirthdate());
+        ctUI.setHeightField(currentPatient.getHeight());
+        ctUI.setWeightField(currentPatient.getWeight());
+    }
+
+    private String removeFileEnding(File file) {
+        if (file.getName().endsWith(".txt")) {
+
+            return file.getAbsolutePath().replace(".txt", "");
+
+        } else if (file.getName().endsWith(".bin")) {
+
+            return file.getAbsolutePath().replace(".bin", "");
+
+        } else if (file.getName().endsWith(".ct")) {
+
+            return file.getAbsolutePath().replace(".ct", "");
+        }
+        return file.getAbsolutePath();
+    }
+
+
+    private File findFileWithXEnding(File[] files, String extension) {
+        extension = extension.toLowerCase();
+
+        for (File file : files) {
+            if (file.getName().toLowerCase().endsWith(extension)) {
+                return file;
             }
         }
-
-        public void updateFields () {
-
-            ctUI.setNameField(currentPatient.getName());
-            ctUI.setIdField(currentPatient.getId());
-            ctUI.setImageField(currentPatient.getImageId());
-            ctUI.setBirthdateField(currentPatient.getBirthdate());
-            ctUI.setHeightField(currentPatient.getHeight());
-            ctUI.setWeightField(currentPatient.getWeight());
-        }
-
-        public String removeFileEnding (File file){
-            if (file.getName().endsWith(".txt")) {
-
-                return file.getAbsolutePath().replace(".txt", "");
-
-            } else if (file.getName().endsWith(".bin")) {
-
-                return file.getAbsolutePath().replace(".bin", "");
-
-            } else if (file.getName().endsWith(".ct")) {
-
-                return file.getAbsolutePath().replace(".ct", "");
-            }
-            return file.getAbsolutePath();
-        }
-
-
-        private File findFileWithXEnding (File[]files, String extension){
-            extension = extension.toLowerCase();
-
-            for (File file : files) {
-                if (file.getName().toLowerCase().endsWith(extension)) {
-                    return file;
-                }
-            }
-            return null;
-        }
+        return null;
+    }
 
 }
 
