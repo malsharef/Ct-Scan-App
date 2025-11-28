@@ -5,7 +5,6 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.io.File;
-import java.io.IOException;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -14,7 +13,7 @@ public class CtController {
     private int fileOpened = 0;
     private String currentFileName;
     private PatientData editedPatient;
-
+    private PatientData currentPatient;
 
 
     public CtController(CtUI ui) {
@@ -24,7 +23,6 @@ public class CtController {
 
 
     private void initController() {
-
 
 
         //clear output and input
@@ -61,14 +59,15 @@ public class CtController {
             File[] selectedFiles = chooser.getSelectedFiles();
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
-                    String fileName = chooser.getSelectedFile().getName();
-                    currentFileName = fileName;
+                    String fileName = chooser.getSelectedFile().getAbsolutePath();
+                    currentFileName = chooser.getSelectedFile().getName();
 
 
                     if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
                         Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
                         String fileNameNoEnding = fileName.replace(".ct", "");
-                        m2Reader.read(fileNameNoEnding);
+                        currentPatient = m2Reader.read(fileNameNoEnding);
+                        updateFields();
                         fileOpened = 1;
 
                     } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
@@ -79,9 +78,10 @@ public class CtController {
 
 
                         assert txtFile != null;
-                        m1Reader.read(txtFile.getName().replace(".txt", ""));
+                        currentPatient = m1Reader.read(txtFile.getName().replace(".txt", ""));
                         assert binFile != null;
                         m1Reader.read(binFile.getName().replace(".bin", ""));
+                        updateFields();
 
                     } else {
                         throw new IllegalArgumentException("Wrong file or file is null");
@@ -108,11 +108,11 @@ public class CtController {
 
             if (fileOpened == 1) {
                 Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
-                m2writer.write(editedPatient, currentFileName  );
+                m2writer.write(editedPatient, currentFileName);
 
             } else if (fileOpened == 2) {
                 Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
-                m1writer.write(editedPatient, currentFileName );
+                m1writer.write(editedPatient, currentFileName);
             }
 
         });
@@ -185,5 +185,14 @@ public class CtController {
         return null;
     }
 
+    private void updateFields() {
+
+        ctUI.setNameField(currentPatient.getName());
+        ctUI.setIdField(currentPatient.getId());
+        ctUI.setImageField(currentPatient.getImageId());
+        ctUI.setBirthdateField(currentPatient.getBirthdate());
+        ctUI.setHeightField(currentPatient.getHeight());
+        ctUI.setWeightField(currentPatient.getWeight());
+    }
 
 }
