@@ -5,6 +5,7 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.io.File;
+import java.io.IOException;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -12,6 +13,7 @@ public class CtController {
     CtUI ctUI;
     private int fileOpened = 0;
     private String currentFileName;
+    private PatientData editedPatient;
 
 
 
@@ -22,13 +24,7 @@ public class CtController {
 
 
     private void initController() {
-        PatientData editedPatient = new PatientData();
-        editedPatient.setId(ctUI.getIdField());
-        editedPatient.setBirthdate(ctUI.getBirthdateField());
-        editedPatient.setHeight(ctUI.getHeightField());
-        editedPatient.setWeight(ctUI.getWeightField());
-        editedPatient.setName(ctUI.getNameField());
-        editedPatient.setImageId(ctUI.getImageField());
+
 
 
         //clear output and input
@@ -57,15 +53,19 @@ public class CtController {
         ctUI.getLoadMenuItem().addActionListener(e -> {
 
             JFileChooser chooser = new JFileChooser();
-            chooser.setCurrentDirectory(new File(System.getProperty(".")));
+            chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
             chooser.setMultiSelectionEnabled(true);
-            File[] selectedFiles = chooser.getSelectedFiles();
+
+
             int result = chooser.showOpenDialog(ctUI.getFrame());
+            File[] selectedFiles = chooser.getSelectedFiles();
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
-                    String fileName = chooser.getName();
+                    String fileName = chooser.getSelectedFile().getName();
                     currentFileName = fileName;
-                    if (selectedFiles.length == 1 && fileName.endsWith(".ct")) {
+
+
+                    if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
                         Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
                         String fileNameNoEnding = fileName.replace(".ct", "");
                         m2Reader.read(fileNameNoEnding);
@@ -86,14 +86,26 @@ public class CtController {
                     } else {
                         throw new IllegalArgumentException("Wrong file or file is null");
                     }
+
                 } catch (Exception exception) {
-                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
+                            "Error", JOptionPane.ERROR_MESSAGE);
+
+
                 }
             }
 
         });
 
         ctUI.getSaveMenuItem().addActionListener(e -> {
+            editedPatient = new PatientData();
+            editedPatient.setId(ctUI.getIdField());
+            editedPatient.setBirthdate(ctUI.getBirthdateField());
+            editedPatient.setHeight(ctUI.getHeightField());
+            editedPatient.setWeight(ctUI.getWeightField());
+            editedPatient.setName(ctUI.getNameField());
+            editedPatient.setImageId(ctUI.getImageField());
+
             if (fileOpened == 1) {
                 Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
                 m2writer.write(editedPatient, currentFileName  );
@@ -103,14 +115,17 @@ public class CtController {
                 m1writer.write(editedPatient, currentFileName );
             }
 
-
-
-
-
-
         });
 
         ctUI.getSaveAsMenuItem().addActionListener(e -> {
+            editedPatient = new PatientData();
+            editedPatient.setId(ctUI.getIdField());
+            editedPatient.setBirthdate(ctUI.getBirthdateField());
+            editedPatient.setHeight(ctUI.getHeightField());
+            editedPatient.setWeight(ctUI.getWeightField());
+            editedPatient.setName(ctUI.getNameField());
+            editedPatient.setImageId(ctUI.getImageField());
+
             ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle_en.properties"); //?
             String[] options = {"Musterstadt 1 (bin/txt)", "Musterstadt 2 (ct)"};
             int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
@@ -120,7 +135,7 @@ public class CtController {
 
             if (result == 0) { //bin/txt
                 JFileChooser chooser = new JFileChooser();
-                chooser.setCurrentDirectory(new File(System.getProperty(".")));
+                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
                     try {
                         Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
@@ -132,7 +147,7 @@ public class CtController {
 
             } else if (result == 1) { //ct
                 JFileChooser chooser = new JFileChooser();
-                chooser.setCurrentDirectory(new File(System.getProperty(".")));
+                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
 
                 if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
                     try {
