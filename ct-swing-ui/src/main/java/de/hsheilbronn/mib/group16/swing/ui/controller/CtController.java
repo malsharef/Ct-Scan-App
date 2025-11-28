@@ -18,10 +18,12 @@ public class CtController {
     private String currentFileName;
     private PatientData editedPatient;
     private PatientData currentPatient;
+    private ResourceBundle labels;
 
 
     public CtController(CtUI ui) {
         this.ctUI = ui;
+        labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
         initController();
     }
 
@@ -38,14 +40,14 @@ public class CtController {
 
         ctUI.getEnglishMenuItem().addActionListener(e -> {
 
-            ResourceBundle labels = ResourceBundle.getBundle("CustomerBundle", Locale.ENGLISH);
+            labels = ResourceBundle.getBundle("MessageBundle", Locale.ENGLISH);
 
 
         });
 
         ctUI.getGermanMenuItem().addActionListener(e -> {
 
-            ResourceBundle labels = ResourceBundle.getBundle("CustomerBundle", Locale.GERMANY);
+            labels = ResourceBundle.getBundle("MessageBundle", Locale.GERMANY);
 
 
         });
@@ -89,13 +91,13 @@ public class CtController {
 
                     } else {
                         LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
-                        throw new IllegalArgumentException("Please choose a .ct or .bin/.txt file. If choosing bin/txt, please press ctrl and select both.");
+                        throw new IllegalArgumentException(labels.getString("fileError"));
 
                     }
 
                 } catch (Exception exception) {
-                    JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
-                            "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("error") + ": " + exception.getMessage(),
+                            labels.getString("error"), JOptionPane.ERROR_MESSAGE);
 
 
                 }
@@ -156,15 +158,15 @@ public class CtController {
                         m2Writer.write(editedPatient, removeFileEnding(file));
                     } else {
                         JOptionPane.showMessageDialog(ctUI.getFrame(),
-                                "Please choose a file Ending! ",
-                                "Fehler",
+                                labels.getString("fileEnding"),
+                                labels.getString("error"),
                                 JOptionPane.ERROR_MESSAGE);
                     }
 
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(ctUI.getFrame(),
-                            "Error while saving " + ex.getMessage(),
-                            "Error",
+                             labels.getString("saveError") + ex.getMessage(),
+                            labels.getString("error"),
                             JOptionPane.ERROR_MESSAGE);
                 }
             }
@@ -209,7 +211,7 @@ public class CtController {
 
         //Shows About: Author and Version
         ctUI.getAboutMenuItem().addActionListener(e -> {
-            JOptionPane.showMessageDialog(ctUI.getFrame(), "Autor: Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0");
+            JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("author") + ": Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0");
 
         });
 
