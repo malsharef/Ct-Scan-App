@@ -1,11 +1,15 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
+import de.hsheilbronn.mib.group16.api.LogState;
 import de.hsheilbronn.mib.group16.converter.*;
+import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.io.File;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class CtController {
@@ -53,7 +57,10 @@ public class CtController {
             JFileChooser chooser = new JFileChooser();
             chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
             chooser.setMultiSelectionEnabled(true);
-
+            FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 2 (*.ct)", "ct");
+            FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 1 (*.txt, *.bin)", "txt", "bin");
+            chooser.addChoosableFileFilter(ctFilter);
+            chooser.addChoosableFileFilter(binTxtFilter);
 
             int result = chooser.showOpenDialog(ctUI.getFrame());
             File[] selectedFiles = chooser.getSelectedFiles();
@@ -72,19 +79,18 @@ public class CtController {
 
                     } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
                         Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
-                        File txtFile = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
-                        File binFile = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
+                        File txtFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
+                        File binFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
                         fileOpened = 2;
 
-
-                        assert txtFile != null;
-                        currentPatient = m1Reader.read(txtFile.getName().replace(".txt", ""));
-                        assert binFile != null;
-                        m1Reader.read(binFile.getName().replace(".bin", ""));
+                        currentPatient = m1Reader.read(removeFileEnding(Objects.requireNonNull(txtFilePath)));
+                        m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
                         updateFields();
 
                     } else {
-                        throw new IllegalArgumentException("Wrong file or file is null");
+                        LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
+                        throw new IllegalArgumentException("Please choose a .ct or .bin/.txt file. If choosing bin/txt, please press ctrl and select both.");
+
                     }
 
                 } catch (Exception exception) {
@@ -106,6 +112,7 @@ public class CtController {
             editedPatient.setName(ctUI.getNameField());
             editedPatient.setImageId(ctUI.getImageField());
 
+
             if (fileOpened == 1) {
                 Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
                 m2writer.write(editedPatient, currentFileName);
@@ -126,37 +133,77 @@ public class CtController {
             editedPatient.setName(ctUI.getNameField());
             editedPatient.setImageId(ctUI.getImageField());
 
-            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle", Locale.GERMANY); //?
-            String[] options = {"Musterstadt 1 (bin/txt)", "Musterstadt 2 (ct)"};
-            int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
-                    bundle.getString("saveAs"), bundle.getString("saveAs"),
-                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+
+            JFileChooser chooser = new JFileChooser();
+            chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
 
 
-            if (result == 0) { //bin/txt
-                JFileChooser chooser = new JFileChooser();
-                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
-                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-                    try {
+            FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 2 (*.ct)", "ct");
+            FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 1 (*.txt, *.bin)", "txt", "bin");
+            chooser.addChoosableFileFilter(ctFilter);
+            chooser.addChoosableFileFilter(binTxtFilter);
+            chooser.setFileFilter(ctFilter);
+
+            if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+                try {
+                    File file = chooser.getSelectedFile();
+
+                    if (chooser.getFileFilter() == ctFilter ) {
                         Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
-                        m1Writer.write(editedPatient, chooser.getName());
-                    } catch (Exception exception) {
-                    }
-                }
-
-
-            } else if (result == 1) { //ct
-                JFileChooser chooser = new JFileChooser();
-                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
-
-                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-                    try {
+                        m1Writer.write(editedPatient, removeFileEnding(file));
+                    } else if (chooser.getFileFilter()== binTxtFilter ) {
                         Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
-                        m2Writer.write(editedPatient, chooser.getName());
-                    } catch (Exception exception) {
+                        m2Writer.write(editedPatient, removeFileEnding(file));
+                    } else {
+                        JOptionPane.showMessageDialog(ctUI.getFrame(),
+                                "Please choose a file Ending! ",
+                                "Fehler",
+                                JOptionPane.ERROR_MESSAGE);
                     }
+
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(ctUI.getFrame(),
+                            "Error while saving " + ex.getMessage(),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
+
+
+//            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle"); //?
+//            String[] options = {"Musterstadt 1 (ct)", "Musterstadt 2 (bin/txt)"};
+//            int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
+//                    bundle.getString("saveAs"), bundle.getString("saveAs"),
+//                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+//
+//
+//            if (result == 0) { //bin/txt
+//                JFileChooser chooser = new JFileChooser();
+//                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
+//                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+//                    try {
+//                        Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
+//                        m1Writer.write(editedPatient, chooser.getName());
+//                    } catch (Exception exception) {
+//                        JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
+//                                "Error", JOptionPane.ERROR_MESSAGE);
+//
+//                    }
+//                }
+//            } else if (result == 1) { //ct
+//                JFileChooser chooser = new JFileChooser();
+//                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
+//
+//                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
+//                    try {
+//                        Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
+//                        m2Writer.write(editedPatient, chooser.getName());
+//                    } catch (Exception exception) {
+//                        JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
+//                                "Error", JOptionPane.ERROR_MESSAGE);
+//                    }
+//                }
+//            }
         });
 
 
@@ -194,5 +241,22 @@ public class CtController {
         ctUI.setHeightField(currentPatient.getHeight());
         ctUI.setWeightField(currentPatient.getWeight());
     }
+
+    private String removeFileEnding(File file) {
+        if (file.getName().endsWith(".txt")) {
+
+            return file.getAbsolutePath().replace(".txt", "");
+
+        } else if (file.getName().endsWith(".bin")) {
+
+            return file.getAbsolutePath().replace(".bin", "");
+
+        } else if (file.getName().endsWith(".ct")) {
+
+            return file.getAbsolutePath().replace(".ct", "");
+        }
+        return file.getAbsolutePath();
+    }
+
 
 }
