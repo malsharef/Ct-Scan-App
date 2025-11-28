@@ -108,12 +108,15 @@ public class PatientData implements Patient {
     }
 
     public short[][][] getValues() {
-
         return values;
     }
 
     public void setValues(short[][][] values) {
         this.values = values;
+    }
+
+    public short getValue(int x, int y, int z) {
+        return values[z][y][x];
     }
 
     /**

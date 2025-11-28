@@ -1,6 +1,5 @@
 package de.hsheilbronn.mib.group16.swing.ui.controller;
 
-import de.hsheilbronn.mib.group16.converter.PatientData;
 import de.hsheilbronn.mib.group16.swing.ui.model.CtModel;
 import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
@@ -26,10 +25,7 @@ public class CtController {
 
 
         //clear output and input
-        ctUI.getClearMenuItem().addActionListener(e -> {
-            ctUI.clearAllFields();
-
-        });
+        ctUI.getClearMenuItem().addActionListener(e -> ctUI.clearAllFields());
 
 
         ctUI.getEnglishMenuItem().addActionListener(e -> {
@@ -45,25 +41,15 @@ public class CtController {
 
 
         //Open file into PatientData
-        ctUI.getLoadMenuItem().addActionListener(e -> {
-
-            ctModel.loadFile();
-
-
-        });
+        ctUI.getLoadMenuItem().addActionListener(e -> ctModel.loadFile());
 
 
         //Save edited data in the same file
-        ctUI.getSaveMenuItem().addActionListener(e -> {
-            ctModel.saveFile();
-
-        });
+        ctUI.getSaveMenuItem().addActionListener(e -> ctModel.saveFile());
 
 
         //Save edited data as
-        ctUI.getSaveAsMenuItem().addActionListener(e -> {
-            ctModel.saveAsFile();
-        });
+        ctUI.getSaveAsMenuItem().addActionListener(e -> ctModel.saveAsFile());
 
 
 //            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle"); //?
@@ -103,16 +89,17 @@ public class CtController {
 
 
         //Shows About: Author and Version
-        ctUI.getAboutMenuItem().addActionListener(e -> {
-            JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("author") + ": Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0");
-
-        });
+        ctUI.getAboutMenuItem().addActionListener(e -> JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("author") + ": Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0"));
 
         //Close the application
-        ctUI.getQuitMenuItem().addActionListener(e -> {
-            System.exit(0);
+        ctUI.getQuitMenuItem().addActionListener(e -> System.exit(0));
 
+        ctUI.getViewBox().addActionListener(e -> {
+            ctUI.getSlider().setValue(0);
+            ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
         });
+
+        ctUI.getSlider().addChangeListener(e -> ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue())));
 
     }
 

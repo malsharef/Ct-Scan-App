@@ -7,6 +7,9 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.image.BufferedImage;
+import java.awt.image.DataBufferUShort;
+import java.io.BufferedReader;
 import java.io.File;
 import java.util.Locale;
 import java.util.Objects;
@@ -120,7 +123,6 @@ public class CtModel {
     public void saveFile() {
         editedPatient = getEditedPatient();
 
-
         if (fileOpened == 1) {
             Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
             m2writer.write(editedPatient, currentFileName);
@@ -184,5 +186,57 @@ public class CtModel {
         return null;
     }
 
+    public BufferedImage createSlice(String viewChoice, int index) {
+        int width = 0;
+        int height = 0;
+
+        switch (viewChoice) {
+            case "Frontal":
+                width = currentPatient.getDimx();
+                height = currentPatient.getDimz();
+                ctUI.getSlider().setMaximum(currentPatient.getDimy() - 1);
+                break;
+            case "Sagittal":
+                width = currentPatient.getDimy();
+                height = currentPatient.getDimz();
+                ctUI.getSlider().setMaximum(currentPatient.getDimx() - 1);
+                break;
+            case "Horizontal":
+                width = currentPatient.getDimx();
+                height = currentPatient.getDimy();
+                ctUI.getSlider().setMaximum(currentPatient.getDimz() - 1);
+                break;
+        }
+
+        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_USHORT_GRAY);
+        short[] buffer = ((DataBufferUShort) img.getRaster().getDataBuffer()).getData();
+        int p = 0;
+
+        switch (viewChoice) {
+            case "Frontal":
+                for (int z = 0; z < height; z++) {
+                    for (int x = 0; x < width; x++) {
+                        buffer[p++] = (short) (currentPatient.getValue(x,index,height - 1 - z) * 256);
+                    }
+                }
+                break;
+            case "Sagittal":
+                for (int z = 0; z < height; z++) {
+                    for (int y = 0; y < width; y++) {
+                        buffer[p++] = (short) (currentPatient.getValue(index,y,z) * 256);
+                    }
+                }
+                break;
+            case "Horizontal":
+                for (int y = 0; y < height; y++) {
+                    for (int x = 0; x < width; x++) {
+                        buffer[p++] = (short) (currentPatient.getValue(x,y,index) * 256);
+                    }
+                }
+                break;
+        }
+
+        return img;
+    }
 }
 

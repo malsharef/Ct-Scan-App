@@ -2,6 +2,7 @@ package de.hsheilbronn.mib.group16.swing.ui.view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
 
 public class CtUI {
@@ -12,6 +13,7 @@ public class CtUI {
     private final JSlider slider;
     private final JComboBox<String> viewBox;
     private final JTextField nameField, birthdateField, weightField, heightField, idField, imageField;
+    private final JPanel mainPanel, infoPanel, imagePanel, viewPanel, patientPanel;
 
 
     public CtUI(ResourceBundle bundle) {
@@ -50,7 +52,13 @@ public class CtUI {
         idField = new JTextField();
         imageField = new JTextField();
 
-        slider = new JSlider(0, 256, 128);
+        mainPanel = new JPanel();
+        patientPanel = new JPanel();
+        viewPanel = new JPanel();
+        imagePanel = new JPanel();
+        infoPanel = new JPanel();
+
+        slider = new JSlider(0, 255, 0);
         String[] views = {bundle.getString("frontalView"), bundle.getString("sagittalView"), bundle.getString("horizontalView")};
         viewBox = new JComboBox<>(views);
 
@@ -75,7 +83,6 @@ public class CtUI {
         menuBar.add(languageMenu);
         menuBar.add(otherMenu);
 
-        JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.BOTH;
@@ -85,15 +92,12 @@ public class CtUI {
         gbc.weighty = 1;
         gbc.anchor = GridBagConstraints.WEST;
 
-        JPanel imagePanel = new JPanel();
         mainPanel.add(imagePanel, gbc);
 
-        JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.add(patientData);
         infoPanel.add(Box.createVerticalStrut(15));
 
-        JPanel patientPanel = new JPanel();
         patientPanel.setLayout(new GridLayout(6, 2, 5, 5));
         patientPanel.add(name);
         patientPanel.add(nameField);
@@ -128,7 +132,6 @@ public class CtUI {
         gbc.gridy = 1;
         gbc.weightx = 0.3;
         gbc.weighty = 0;
-        JPanel viewPanel = new JPanel();
         viewPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
         viewPanel.add(chooseView);
         viewPanel.add(viewBox);
@@ -265,6 +268,16 @@ public class CtUI {
         id.setText(labels.getString("id"));
         image.setText(labels.getString("image"));
         chooseView.setText(labels.getString("chooseView"));
+    }
+
+    public void showImage(BufferedImage img) {
+        imagePanel.removeAll();
+        ImageIcon icon = new ImageIcon(img);
+        JLabel imageLabel = new JLabel(icon);
+        imagePanel.add(imageLabel);
+
+        imagePanel.revalidate();
+        imagePanel.repaint();
     }
 
 }
