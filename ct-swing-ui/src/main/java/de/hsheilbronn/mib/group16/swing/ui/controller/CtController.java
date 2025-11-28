@@ -16,7 +16,7 @@ public class CtController {
 
     public CtController(CtUI ui) {
         this.ctUI = ui;
-        this.ctModel = new CtModel();
+        this.ctModel = new CtModel(ui);
         labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
         initController();
     }

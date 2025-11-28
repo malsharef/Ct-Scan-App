@@ -20,7 +20,8 @@ public class CtModel {
     private PatientData currentPatient;
     private final ResourceBundle labels;
 
-    public CtModel() {
+    public CtModel(CtUI ui) {
+        this.ctUI = ui;
         labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
     }
 
@@ -129,6 +130,10 @@ public class CtModel {
             m1writer.write(editedPatient, currentFileName);
         }
     }
+
+
+
+
 
 
     private PatientData getEditedPatient() {
