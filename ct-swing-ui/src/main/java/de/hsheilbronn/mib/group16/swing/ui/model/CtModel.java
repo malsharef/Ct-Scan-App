@@ -9,7 +9,6 @@ import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferUShort;
-import java.io.BufferedReader;
 import java.io.File;
 import java.util.Locale;
 import java.util.Objects;
@@ -142,6 +141,8 @@ public class CtModel {
         editedPatient.setWeight(ctUI.getWeightField());
         editedPatient.setName(ctUI.getNameField());
         editedPatient.setImageId(ctUI.getImageField());
+        editedPatient.setDimensions(currentPatient.getDimx(), currentPatient.getDimy(), currentPatient.getDimz());
+        editedPatient.setValues(currentPatient.getValues());
         return editedPatient;
     }
 
