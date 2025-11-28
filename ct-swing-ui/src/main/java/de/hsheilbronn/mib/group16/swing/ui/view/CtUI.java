@@ -164,7 +164,7 @@ public class CtUI {
     }
 
     public int getHeightField() {
-        return Integer.parseInt(heightField.getText());
+        return heightField.getText().isEmpty() ? 0 : Integer.parseInt(heightField.getText());
     }
 
     public void setHeightField(int heightField) {
@@ -220,7 +220,7 @@ public class CtUI {
     }
 
     public int getWeightField() {
-        return Integer.parseInt(weightField.getText());
+        return weightField.getText().isEmpty() ? 0 : Integer.parseInt(weightField.getText());
     }
 
     public void setWeightField(int weightField) {
