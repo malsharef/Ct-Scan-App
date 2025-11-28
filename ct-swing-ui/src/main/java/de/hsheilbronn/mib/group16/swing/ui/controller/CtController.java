@@ -126,7 +126,7 @@ public class CtController {
             editedPatient.setName(ctUI.getNameField());
             editedPatient.setImageId(ctUI.getImageField());
 
-            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle_en.properties"); //?
+            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle", Locale.GERMANY); //?
             String[] options = {"Musterstadt 1 (bin/txt)", "Musterstadt 2 (ct)"};
             int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
                     bundle.getString("saveAs"), bundle.getString("saveAs"),
