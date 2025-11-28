@@ -2,7 +2,6 @@ package de.hsheilbronn.mib.group16.swing.ui.view;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class CtUI {
@@ -53,12 +52,12 @@ public class CtUI {
 
         slider = new JSlider(0, 256, 128);
         String[] views = {bundle.getString("frontalView"), bundle.getString("sagittalView"), bundle.getString("horizontalView")};
-        viewBox = new JComboBox<String>(views);
+        viewBox = new JComboBox<>(views);
 
-        buildUI(bundle);
+        buildUI();
     }
 
-    private void buildUI(ResourceBundle bundle) {
+    private void buildUI() {
         JMenuBar menuBar = new JMenuBar();
 
         fileMenu.add(loadMenuItem);
@@ -234,12 +233,12 @@ public class CtUI {
     }
 
     public void clearAllFields() {
-        this.weightField.setText("");
-        this.heightField.setText("");
-        this.setBirthdateField("");
-        this.setIdField("");
-        this.setImageField("");
-        this.setNameField("");
+        weightField.setText("");
+        heightField.setText("");
+        setBirthdateField("");
+        setIdField("");
+        setImageField("");
+        setNameField("");
 
     }
 
