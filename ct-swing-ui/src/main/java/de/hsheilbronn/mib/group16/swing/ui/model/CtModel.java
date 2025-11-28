@@ -134,10 +134,6 @@ public class CtModel {
     }
 
 
-
-
-
-
     private PatientData getEditedPatient() {
         editedPatient = new PatientData();
         editedPatient.setId(ctUI.getIdField());
@@ -148,6 +144,7 @@ public class CtModel {
         editedPatient.setImageId(ctUI.getImageField());
         return editedPatient;
     }
+
     private void updateFields() {
 
         ctUI.setNameField(currentPatient.getName());
@@ -216,21 +213,21 @@ public class CtModel {
             case "Frontal":
                 for (int z = 0; z < height; z++) {
                     for (int x = 0; x < width; x++) {
-                        buffer[p++] = (short) (currentPatient.getValue(x,index,height - 1 - z) * 256);
+                        buffer[p++] = (short) (currentPatient.getValue(x, index, height - 1 - z) * 256);
                     }
                 }
                 break;
             case "Sagittal":
                 for (int z = 0; z < height; z++) {
                     for (int y = 0; y < width; y++) {
-                        buffer[p++] = (short) (currentPatient.getValue(index,y,z) * 256);
+                        buffer[p++] = (short) (currentPatient.getValue(index, y, height - 1 - z) * 256);
                     }
                 }
                 break;
             case "Horizontal":
                 for (int y = 0; y < height; y++) {
                     for (int x = 0; x < width; x++) {
-                        buffer[p++] = (short) (currentPatient.getValue(x,y,index) * 256);
+                        buffer[p++] = (short) (currentPatient.getValue(x, height - y - 1, index) * 256);
                     }
                 }
                 break;
