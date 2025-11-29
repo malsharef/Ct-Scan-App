@@ -52,10 +52,29 @@ public class CtUI {
         idField = new JTextField();
         imageField = new JTextField();
 
+        Dimension fieldSize = new Dimension(130, 20);
+        nameField.setPreferredSize(fieldSize);
+        birthdateField.setPreferredSize(fieldSize);
+        weightField.setPreferredSize(fieldSize);
+        heightField.setPreferredSize(fieldSize);
+        idField.setPreferredSize(fieldSize);
+        imageField.setPreferredSize(fieldSize);
+
+        Dimension labelSize = new Dimension(100, 25);
+        name.setPreferredSize(labelSize);
+        birthdate.setPreferredSize(labelSize);
+        weight.setPreferredSize(labelSize);
+        height.setPreferredSize(labelSize);
+        id.setPreferredSize(labelSize);
+        image.setPreferredSize(labelSize);
+
         mainPanel = new JPanel();
         patientPanel = new JPanel();
         viewPanel = new JPanel();
         imagePanel = new JPanel();
+        imagePanel.setPreferredSize(new Dimension(400, 400));
+        imagePanel.setMinimumSize(new Dimension(400, 400));
+        imagePanel.setLayout(new GridBagLayout());
         infoPanel = new JPanel();
 
         slider = new JSlider(0, 255, 0);
@@ -91,14 +110,14 @@ public class CtUI {
         gbc.weightx = 0.7;
         gbc.weighty = 1;
         gbc.anchor = GridBagConstraints.WEST;
-
         mainPanel.add(imagePanel, gbc);
 
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.add(patientData);
         infoPanel.add(Box.createVerticalStrut(15));
 
-        patientPanel.setLayout(new GridLayout(6, 2, 5, 5));
+        patientPanel.setLayout(new GridLayout(6, 2, 0, 15));
+        patientPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         patientPanel.add(name);
         patientPanel.add(nameField);
         patientPanel.add(birthdate);
@@ -113,19 +132,21 @@ public class CtUI {
         patientPanel.add(imageField);
 
         patientPanel.setMaximumSize(patientPanel.getPreferredSize());
+        patientPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         infoPanel.add(patientPanel);
 
         gbc.gridx = 1;
-        gbc.weightx = 0;
-        gbc.weighty = 0;
-        gbc.fill = GridBagConstraints.NONE;
+        gbc.weightx = 0.3;
+        gbc.weighty = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
         mainPanel.add(infoPanel, gbc);
 
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.weightx = 0.7;
         gbc.weighty = 0;
-        gbc.fill = GridBagConstraints.BOTH;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(10, 10, 50, 0);
         mainPanel.add(slider, gbc);
 
         gbc.gridx = 1;
@@ -272,13 +293,34 @@ public class CtUI {
 
     public void showImage(BufferedImage img) {
         imagePanel.removeAll();
-        ImageIcon icon = new ImageIcon(img);
-        JLabel imageLabel = new JLabel(icon);
-        imagePanel.add(imageLabel);
+
+        int panelW = imagePanel.getWidth();
+        int panelH = imagePanel.getHeight();
+
+        if (panelW <= 0 || panelH <= 0) {
+            Dimension pref = imagePanel.getPreferredSize();
+            panelW = pref.width;
+            panelH = pref.height;
+        }
+
+        double scale = Math.min(
+                panelW / (double) img.getWidth(),
+                panelH / (double) img.getHeight()
+        );
+
+        int newW = (int) (img.getWidth() * scale);
+        int newH = (int) (img.getHeight() * scale);
+
+        Image scaled = img.getScaledInstance(newW, newH, Image.SCALE_SMOOTH);
+        JLabel imageLabel = new JLabel(new ImageIcon(scaled));
+
+        imagePanel.add(imageLabel, new GridBagConstraints());
 
         imagePanel.revalidate();
         imagePanel.repaint();
     }
+
+
 
 }
 
