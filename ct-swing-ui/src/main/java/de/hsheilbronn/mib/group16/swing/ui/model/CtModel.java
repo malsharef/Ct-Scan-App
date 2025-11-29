@@ -44,12 +44,12 @@ public class CtModel {
                 String fileName = chooser.getSelectedFile().getAbsolutePath();
                 currentFileName = chooser.getSelectedFile().getName();
 
-
                 if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
                     Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
                     String fileNameNoEnding = fileName.replace(".ct", "");
                     currentPatient = m2Reader.read(fileNameNoEnding);
                     updateFields();
+                    ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
                     fileOpened = 1;
 
                 } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
@@ -61,6 +61,7 @@ public class CtModel {
                     currentPatient = m1Reader.read(removeFileEnding(Objects.requireNonNull(txtFilePath)));
                     m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
                     updateFields();
+                    ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
 
                 } else {
                     LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
