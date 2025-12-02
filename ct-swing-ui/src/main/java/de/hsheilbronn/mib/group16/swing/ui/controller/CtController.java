@@ -5,7 +5,6 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.util.Locale;
-import java.util.MissingResourceException;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
@@ -48,7 +47,7 @@ public class CtController {
                 ctModel.loadFile();
 
             } catch (Exception exception) {
-                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("error") + ": " + exception.getMessage(),
+                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("error") + ": " + labels.getString("loadError"),
                         labels.getString("error"), JOptionPane.ERROR_MESSAGE);
             }
         });
@@ -60,7 +59,7 @@ public class CtController {
                 ctModel.saveFile();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(ctUI.getFrame(),
-                        labels.getString("saveError") + ex.getMessage(),
+                        labels.getString("saveError"),
                         labels.getString("error"),
                         JOptionPane.ERROR_MESSAGE);
             }
