@@ -22,6 +22,9 @@ public class PatientData implements Patient {
     }
 
     public void setName(String name) {
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
         this.name = name;
     }
 
@@ -30,6 +33,9 @@ public class PatientData implements Patient {
     }
 
     public void setBirthdate(String birthdate) {
+        if (birthdate.isEmpty()) {
+            throw new IllegalArgumentException("Birthdate cannot be empty");
+        }
         this.birthdate = birthdate;
     }
 
@@ -70,6 +76,9 @@ public class PatientData implements Patient {
     }
 
     public void setId(String id) {
+        if (id.isEmpty()) {
+            throw new IllegalArgumentException("Id cannot be empty");
+        }
         this.id = id;
     }
 
