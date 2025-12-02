@@ -40,41 +40,36 @@ public class CtModel {
         int result = chooser.showOpenDialog(ctUI.getFrame());
         File[] selectedFiles = chooser.getSelectedFiles();
         if (result == JFileChooser.APPROVE_OPTION) {
-            try {
-                String fileName = chooser.getSelectedFile().getAbsolutePath();
-                currentFileName = chooser.getSelectedFile().getName();
 
-                if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
-                    Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
-                    String fileNameNoEnding = fileName.replace(".ct", "");
-                    currentPatient = m2Reader.read(fileNameNoEnding);
-                    updateFields();
-                    ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
-                    fileOpened = 1;
+            String fileName = chooser.getSelectedFile().getAbsolutePath();
+            currentFileName = chooser.getSelectedFile().getName();
 
-                } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
-                    Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
-                    File txtFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
-                    File binFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
-                    fileOpened = 2;
+            if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
+                Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
+                String fileNameNoEnding = fileName.replace(".ct", "");
+                currentPatient = m2Reader.read(fileNameNoEnding);
+                updateFields();
+                ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+                fileOpened = 1;
 
-                    currentPatient = m1Reader.read(removeFileEnding(Objects.requireNonNull(txtFilePath)));
-                    m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
-                    updateFields();
-                    ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+            } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
+                Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
+                File txtFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
+                File binFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
+                fileOpened = 2;
 
-                } else {
-                    LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
-                    throw new IllegalArgumentException(labels.getString("fileError"));
+                currentPatient = m1Reader.read(removeFileEnding(Objects.requireNonNull(txtFilePath)));
+                m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
+                updateFields();
+                ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
 
-                }
-
-            } catch (Exception exception) {
-                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("error") + ": " + exception.getMessage(),
-                        labels.getString("error"), JOptionPane.ERROR_MESSAGE);
-
+            } else {
+                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
+                throw new IllegalArgumentException(labels.getString("fileError"));
 
             }
+
+
         }
     }
 
@@ -94,28 +89,23 @@ public class CtModel {
         chooser.setFileFilter(ctFilter);
 
         if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-            try {
-                File file = chooser.getSelectedFile();
 
-                if (chooser.getFileFilter() == ctFilter) {
-                    Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
-                    m1Writer.write(editedPatient, removeFileEnding(file));
-                } else if (chooser.getFileFilter() == binTxtFilter) {
-                    Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
-                    m2Writer.write(editedPatient, removeFileEnding(file));
-                } else {
-                    JOptionPane.showMessageDialog(ctUI.getFrame(),
-                            labels.getString("fileEnding"),
-                            labels.getString("error"),
-                            JOptionPane.ERROR_MESSAGE);
-                }
+            File file = chooser.getSelectedFile();
 
-            } catch (Exception ex) {
+            if (chooser.getFileFilter() == ctFilter) {
+                Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
+                m1Writer.write(editedPatient, removeFileEnding(file));
+            } else if (chooser.getFileFilter() == binTxtFilter) {
+                Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
+                m2Writer.write(editedPatient, removeFileEnding(file));
+            } else {
                 JOptionPane.showMessageDialog(ctUI.getFrame(),
-                        labels.getString("saveError") + ex.getMessage(),
+                        labels.getString("fileEnding"),
                         labels.getString("error"),
                         JOptionPane.ERROR_MESSAGE);
             }
+
+
         }
     }
 

@@ -41,52 +41,32 @@ public class CtController {
 
 
         //Open file into PatientData
-        ctUI.getLoadMenuItem().addActionListener(e -> ctModel.loadFile());
+        ctUI.getLoadMenuItem().addActionListener(e -> {
+            try {
+                ctModel.loadFile();
+
+            } catch (Exception exception) {
+                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("error") + ": " + exception.getMessage(),
+                        labels.getString("error"), JOptionPane.ERROR_MESSAGE);
+            }
+        });
 
 
         //Save edited data in the same file
-        ctUI.getSaveMenuItem().addActionListener(e -> ctModel.saveFile());
+        ctUI.getSaveMenuItem().addActionListener(e -> {
+            try {
+                ctModel.saveFile();
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ctUI.getFrame(),
+                        labels.getString("saveError") + ex.getMessage(),
+                        labels.getString("error"),
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        });
 
 
         //Save edited data as
         ctUI.getSaveAsMenuItem().addActionListener(e -> ctModel.saveAsFile());
-
-
-//            ResourceBundle bundle = ResourceBundle.getBundle("MessageBundle"); //?
-//            String[] options = {"Musterstadt 1 (ct)", "Musterstadt 2 (bin/txt)"};
-//            int result = JOptionPane.showOptionDialog(ctUI.getFrame(),
-//                    bundle.getString("saveAs"), bundle.getString("saveAs"),
-//                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
-//
-//
-//            if (result == 0) { //bin/txt
-//                JFileChooser chooser = new JFileChooser();
-//                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
-//                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-//                    try {
-//                        Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
-//                        m1Writer.write(editedPatient, chooser.getName());
-//                    } catch (Exception exception) {
-//                        JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
-//                                "Error", JOptionPane.ERROR_MESSAGE);
-//
-//                    }
-//                }
-//            } else if (result == 1) { //ct
-//                JFileChooser chooser = new JFileChooser();
-//                chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
-//
-//                if (chooser.showSaveDialog(ctUI.getFrame()) == JFileChooser.APPROVE_OPTION) {
-//                    try {
-//                        Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
-//                        m2Writer.write(editedPatient, chooser.getName());
-//                    } catch (Exception exception) {
-//                        JOptionPane.showMessageDialog(ctUI.getFrame(), "Error: " + exception.getMessage(),
-//                                "Error", JOptionPane.ERROR_MESSAGE);
-//                    }
-//                }
-//            }
-
 
         //Shows About: Author and Version
         ctUI.getAboutMenuItem().addActionListener(e -> JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("author") + ": Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0"));
