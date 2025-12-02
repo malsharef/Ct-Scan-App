@@ -10,6 +10,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferUShort;
 import java.io.File;
+import java.io.IOException;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -28,7 +29,7 @@ public class CtModel {
     }
 
 
-    public void loadFile() {
+    public void loadFile() throws Exception {
         JFileChooser chooser = new JFileChooser();
         chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
         chooser.setMultiSelectionEnabled(true);
@@ -74,7 +75,7 @@ public class CtModel {
     }
 
 
-    public void saveAsFile() {
+    public void saveAsFile() throws Exception {
         editedPatient = getEditedPatient();
 
 
@@ -110,7 +111,7 @@ public class CtModel {
     }
 
 
-    public void saveFile() {
+    public void saveFile() throws Exception {
         editedPatient = getEditedPatient();
 
         if (fileOpened == 1) {

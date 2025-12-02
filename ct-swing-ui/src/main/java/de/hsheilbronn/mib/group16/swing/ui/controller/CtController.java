@@ -68,7 +68,18 @@ public class CtController {
 
 
         //Save edited data as
-        ctUI.getSaveAsMenuItem().addActionListener(e -> ctModel.saveAsFile());
+        ctUI.getSaveAsMenuItem().addActionListener(e -> {
+            try {
+                ctModel.saveAsFile();
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ctUI.getFrame(),
+                        labels.getString("saveError") + ex.getMessage(),
+                        labels.getString("error"),
+                        JOptionPane.ERROR_MESSAGE);
+            }
+
+
+        });
 
         //Shows About: Author and Version
         ctUI.getAboutMenuItem().addActionListener(e -> JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("author") + ": Iman Abou El-Komboz, Mariam Alsharef\nGroup 16\nVersion: 1.0"));
