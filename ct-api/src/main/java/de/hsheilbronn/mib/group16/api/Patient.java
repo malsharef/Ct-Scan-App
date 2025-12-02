@@ -1,6 +1,12 @@
 package de.hsheilbronn.mib.group16.api;
 
+
+/**
+ * Represents PatientData, holding Data of Patient
+ * Used to avoid maven circular dependency
+ */
 public interface Patient {
+
     public String getName();
 
     public void setName(String name);
