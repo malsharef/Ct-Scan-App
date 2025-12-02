@@ -5,6 +5,8 @@ import de.hsheilbronn.mib.group16.swing.ui.view.CtUI;
 
 import javax.swing.*;
 import java.util.Locale;
+import java.util.MissingResourceException;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class CtController {
@@ -96,10 +98,20 @@ public class CtController {
 
         ctUI.getViewBox().addActionListener(e -> {
             ctUI.getSlider().setValue(0);
-            ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+            try {
+                ctUI.showImage(ctModel.createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("noLoadedFile"), labels.getString("warn"), JOptionPane.WARNING_MESSAGE);
+            }
         });
 
-        ctUI.getSlider().addChangeListener(e -> ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue())));
+        ctUI.getSlider().addChangeListener(e -> {
+            try {
+                ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("noLoadedFile"), labels.getString("warn"), JOptionPane.WARNING_MESSAGE);
+            }
+        });
 
     }
 

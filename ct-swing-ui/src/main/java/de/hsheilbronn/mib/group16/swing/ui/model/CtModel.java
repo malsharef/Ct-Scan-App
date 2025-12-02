@@ -185,7 +185,7 @@ public class CtModel {
         return null;
     }
 
-    public BufferedImage createSlice(String viewChoice, int index) {
+    public BufferedImage createSlice(String viewChoice, int index) throws Exception {
         int width = 0;
         int height = 0;
 
@@ -234,7 +234,6 @@ public class CtModel {
                 }
                 break;
         }
-
         return img;
     }
 }
