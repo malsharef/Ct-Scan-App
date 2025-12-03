@@ -32,12 +32,14 @@ public class CtController {
         ctUI.getEnglishMenuItem().addActionListener(e -> {
             labels = ResourceBundle.getBundle("MessageBundle", Locale.ENGLISH);
             ctUI.updateLocale(labels);
+            ctModel.setLocale(Locale.ENGLISH);
         });
 
         ctUI.getGermanMenuItem().addActionListener(e -> {
 
             labels = ResourceBundle.getBundle("MessageBundle", Locale.GERMANY);
             ctUI.updateLocale(labels);
+            ctModel.setLocale(Locale.GERMANY);
         });
 
 
