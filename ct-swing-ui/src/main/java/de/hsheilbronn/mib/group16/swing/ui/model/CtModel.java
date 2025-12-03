@@ -15,6 +15,11 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+/**
+ * The {@code CtModel} class represents the data and business logic layer
+ * of the CT application. It manages patient data, file I/O operations,
+ * and image slice generation
+ */
 public class CtModel {
     CtUI ctUI;
     private int fileOpened = 0;
@@ -23,12 +28,23 @@ public class CtModel {
     private PatientData currentPatient;
     private final ResourceBundle labels;
 
+    /**
+     * Instantiates a new Ct model.
+     *
+     * @param ui the ui
+     */
     public CtModel(CtUI ui) {
         this.ctUI = ui;
         labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
     }
 
-
+    /**
+     * Opens a file chooser dialog to load patient data files for the CT application.
+     * The method supports ct or bin/txt as input formats
+     * After reading the files the data fields are updated with the corresponding data and the
+     * image is loaded in.
+     * @throws IllegalArgumentException if the user selects an invalid combination of files. The error gets logged.
+     */
     public void loadFile() throws Exception {
         JFileChooser chooser = new JFileChooser();
         chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
@@ -50,7 +66,7 @@ public class CtModel {
                 String fileNameNoEnding = fileName.replace(".ct", "");
                 currentPatient = m2Reader.read(fileNameNoEnding);
                 updateFields();
-                ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+                ctUI.showImage(createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
                 fileOpened = 1;
 
             } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
@@ -62,7 +78,7 @@ public class CtModel {
                 currentPatient = m1Reader.read(removeFileEnding(Objects.requireNonNull(txtFilePath)));
                 m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
                 updateFields();
-                ctUI.showImage(createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+                ctUI.showImage(createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
 
             } else {
                 LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
@@ -75,6 +91,11 @@ public class CtModel {
     }
 
 
+    /**
+     * Save as file.
+     *
+     * @throws Exception the exception
+     */
     public void saveAsFile() throws Exception {
         editedPatient = getEditedPatient();
 
@@ -111,16 +132,21 @@ public class CtModel {
     }
 
 
+    /**
+     * Save file.
+     *
+     * @throws Exception the exception
+     */
     public void saveFile() throws Exception {
         editedPatient = getEditedPatient();
 
         if (fileOpened == 1) {
-            Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
-            m2writer.write(editedPatient, currentFileName);
-
-        } else if (fileOpened == 2) {
             Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
             m1writer.write(editedPatient, currentFileName);
+
+        } else if (fileOpened == 2) {
+            Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
+            m2writer.write(editedPatient, currentFileName);
         }
     }
 
@@ -176,6 +202,14 @@ public class CtModel {
         return null;
     }
 
+    /**
+     * Create slice buffered image.
+     *
+     * @param viewChoice the view choice
+     * @param index      the index
+     * @return the buffered image
+     * @throws Exception the exception
+     */
     public BufferedImage createSlice(String viewChoice, int index) throws Exception {
         int width = 0;
         int height = 0;

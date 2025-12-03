@@ -9,12 +9,20 @@ import java.util.MissingResourceException;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+/**
+ * The {@code CtController} class assigns functions to the UI using listeners.
+ */
 public class CtController {
     CtUI ctUI;
     CtModel ctModel;
     private ResourceBundle labels;
 
 
+    /**
+     * Instantiates a new Ct controller.
+     *
+     * @param ui the UI
+     */
     public CtController(CtUI ui) {
         this.ctUI = ui;
         this.ctModel = new CtModel(ui);
@@ -23,18 +31,25 @@ public class CtController {
     }
 
 
+    /**
+     * Initializes the controller logic of the application.
+     * This method connects the user interface (UI) with the underlying model by
+     * registering action listeners and change listeners.
+     *
+     */
     private void initController() {
 
 
-        //clear output and input
+        //clear all fields
         ctUI.getClearMenuItem().addActionListener(e -> ctUI.clearAllFields());
 
-
+        //change the language and date to english
         ctUI.getEnglishMenuItem().addActionListener(e -> {
             labels = ResourceBundle.getBundle("MessageBundle", Locale.ENGLISH);
             ctUI.updateLocale(labels);
         });
 
+        // change the language and date to german
         ctUI.getGermanMenuItem().addActionListener(e -> {
 
             labels = ResourceBundle.getBundle("MessageBundle", Locale.GERMANY);
@@ -42,7 +57,7 @@ public class CtController {
         });
 
 
-        //Open file into PatientData
+        //Open file into Patient Data
         ctUI.getLoadMenuItem().addActionListener(e -> {
             try {
                 ctModel.loadFile();
@@ -96,9 +111,10 @@ public class CtController {
             }
         });
 
+        //Displaying image slices based on the selected view and slider position
         ctUI.getSlider().addChangeListener(e -> {
             try {
-                ctUI.showImage(ctModel.createSlice((String) ctUI.getViewBox().getSelectedItem(), ctUI.getSlider().getValue()));
+                ctUI.showImage(ctModel.createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(ctUI.getFrame(), labels.getString("noLoadedFile"), labels.getString("warn"), JOptionPane.WARNING_MESSAGE);
             }

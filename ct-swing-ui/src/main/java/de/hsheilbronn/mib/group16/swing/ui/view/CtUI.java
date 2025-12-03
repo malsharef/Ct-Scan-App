@@ -5,6 +5,9 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.ResourceBundle;
 
+/**
+ * The type Ct ui.
+ */
 public class CtUI {
     private final JFrame frame;
     private final JMenu fileMenu, otherMenu, languageMenu;
@@ -16,6 +19,11 @@ public class CtUI {
     private final JPanel mainPanel, infoPanel, imagePanel, viewPanel, patientPanel;
 
 
+    /**
+     * Instantiates a new Ct ui.
+     *
+     * @param bundle the bundle
+     */
     public CtUI(ResourceBundle bundle) {
         // test
         this.frame = new JFrame("CT Viewer");
@@ -164,98 +172,216 @@ public class CtUI {
     }
 
 
+    /**
+     * Gets birthdate field.
+     *
+     * @return the birthdate field
+     */
     public String getBirthdateField() {
         return birthdateField.getText();
     }
 
+    /**
+     * Sets birthdate field.
+     *
+     * @param birthdateField the birthdate field
+     */
     public void setBirthdateField(String birthdateField) {
         this.birthdateField.setText(birthdateField);
     }
 
+    /**
+     * Gets clear menu item.
+     *
+     * @return the clear menu item
+     */
     public JMenuItem getClearMenuItem() {
         return clearMenuItem;
     }
 
+    /**
+     * Gets english menu item.
+     *
+     * @return the english menu item
+     */
     public JMenuItem getEnglishMenuItem() {
         return englishMenuItem;
     }
 
+    /**
+     * Gets frame.
+     *
+     * @return the frame
+     */
     public JFrame getFrame() {
         return frame;
     }
 
+    /**
+     * Gets german menu item.
+     *
+     * @return the german menu item
+     */
     public JMenuItem getGermanMenuItem() {
         return germanMenuItem;
     }
 
+    /**
+     * Gets height field.
+     *
+     * @return the height field
+     */
     public int getHeightField() {
         return heightField.getText().isEmpty() ? 0 : Integer.parseInt(heightField.getText());
     }
 
+    /**
+     * Sets height field.
+     *
+     * @param heightField the height field
+     */
     public void setHeightField(int heightField) {
         this.heightField.setText(String.valueOf(heightField));
     }
 
+    /**
+     * Gets id field.
+     *
+     * @return the id field
+     */
     public String getIdField() {
         return idField.getText();
     }
 
+    /**
+     * Sets id field.
+     *
+     * @param idField the id field
+     */
     public void setIdField(String idField) {
         this.idField.setText(idField);
     }
 
+    /**
+     * Gets image field.
+     *
+     * @return the image field
+     */
     public String getImageField() {
         return imageField.getText();
     }
 
+    /**
+     * Sets image field.
+     *
+     * @param imageField the image field
+     */
     public void setImageField(String imageField) {
         this.imageField.setText(imageField);
     }
 
+    /**
+     * Gets load menu item.
+     *
+     * @return the load menu item
+     */
     public JMenuItem getLoadMenuItem() {
         return loadMenuItem;
     }
 
+    /**
+     * Gets name field.
+     *
+     * @return the name field
+     */
     public String getNameField() {
         return nameField.getText();
     }
 
+    /**
+     * Sets name field.
+     *
+     * @param nameField the name field
+     */
     public void setNameField(String nameField) {
         this.nameField.setText(nameField);
     }
 
+    /**
+     * Gets quit menu item.
+     *
+     * @return the quit menu item
+     */
     public JMenuItem getQuitMenuItem() {
         return quitMenuItem;
     }
 
+    /**
+     * Gets save as menu item.
+     *
+     * @return the save as menu item
+     */
     public JMenuItem getSaveAsMenuItem() {
         return saveAsMenuItem;
     }
 
+    /**
+     * Gets save menu item.
+     *
+     * @return the save menu item
+     */
     public JMenuItem getSaveMenuItem() {
         return saveMenuItem;
     }
 
+    /**
+     * Gets slider.
+     *
+     * @return the slider
+     */
     public JSlider getSlider() {
         return slider;
     }
 
+    /**
+     * Gets view box.
+     *
+     * @return the view box
+     */
     public JComboBox<String> getViewBox() {
         return viewBox;
     }
 
+    /**
+     * Gets weight field.
+     *
+     * @return the weight field
+     */
     public int getWeightField() {
         return weightField.getText().isEmpty() ? 0 : Integer.parseInt(weightField.getText());
     }
 
+    /**
+     * Sets weight field.
+     *
+     * @param weightField the weight field
+     */
     public void setWeightField(int weightField) {
         this.weightField.setText(String.valueOf(weightField));
     }
 
+    /**
+     * Gets about menu item.
+     *
+     * @return the about menu item
+     */
     public JMenuItem getAboutMenuItem() {
         return aboutMenuItem;
     }
 
+    /**
+     * Clear all fields.
+     */
     public void clearAllFields() {
         weightField.setText("");
         heightField.setText("");
@@ -266,6 +392,11 @@ public class CtUI {
 
     }
 
+    /**
+     * Update locale.
+     *
+     * @param labels the labels
+     */
     public void updateLocale(ResourceBundle labels) {
 
         fileMenu.setText(labels.getString("file"));
@@ -291,6 +422,11 @@ public class CtUI {
         chooseView.setText(labels.getString("chooseView"));
     }
 
+    /**
+     * Show image.
+     *
+     * @param img the img
+     */
     public void showImage(BufferedImage img) {
         imagePanel.removeAll();
 
