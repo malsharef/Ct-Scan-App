@@ -10,7 +10,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferUShort;
 import java.io.File;
-import java.io.IOException;
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -27,6 +28,7 @@ public class CtModel {
     private PatientData editedPatient;
     private PatientData currentPatient;
     private final ResourceBundle labels;
+    private Locale currentLocale;
 
     /**
      * Instantiates a new Ct model.
@@ -36,6 +38,15 @@ public class CtModel {
     public CtModel(CtUI ui) {
         this.ctUI = ui;
         labels = ResourceBundle.getBundle("MessageBundle", Locale.getDefault());
+        this.currentLocale = Locale.getDefault();
+    }
+
+
+    public void setLocale(Locale locale) {
+        this.currentLocale = locale;
+        if (currentPatient != null) {
+            updateFields();
+        }
     }
 
     /**
@@ -154,7 +165,12 @@ public class CtModel {
     private PatientData getEditedPatient() {
         editedPatient = new PatientData();
         editedPatient.setId(ctUI.getIdField());
-        editedPatient.setBirthdate(ctUI.getBirthdateField());
+
+        String uiBirth = ctUI.getBirthdateField();
+        LocalDate date = DateUtil.parseFromLocale(uiBirth, currentLocale);
+        String stored = DateUtil.formatForStorage(date);
+        editedPatient.setBirthdate(stored);
+
         editedPatient.setHeight(ctUI.getHeightField());
         editedPatient.setWeight(ctUI.getWeightField());
         editedPatient.setName(ctUI.getNameField());
@@ -169,7 +185,12 @@ public class CtModel {
         ctUI.setNameField(currentPatient.getName());
         ctUI.setIdField(currentPatient.getId());
         ctUI.setImageField(currentPatient.getImageId());
-        ctUI.setBirthdateField(currentPatient.getBirthdate());
+
+        String storedBirthdate = currentPatient.getBirthdate();
+        LocalDate date = DateUtil.parseFromStorage(storedBirthdate);
+        String display = DateUtil.formatForLocale(date, currentLocale);
+        ctUI.setBirthdateField(display);
+
         ctUI.setHeightField(currentPatient.getHeight());
         ctUI.setWeightField(currentPatient.getWeight());
     }
