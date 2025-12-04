@@ -52,6 +52,7 @@ public class CtModel {
     /**
      * Opens a file chooser dialog to load patient data files for the CT application.
      * The method supports ct or bin/txt as input formats
+     *
      * After reading the files the data fields are updated with the corresponding data and the
      * image is loaded in.
      * @throws IllegalArgumentException if the user selects an invalid combination of files. The error gets logged.
@@ -104,6 +105,7 @@ public class CtModel {
 
     /**
      * Save as file.
+     * Can be saved as ct or bin/txt, depending on the selected file filter.
      *
      * @throws Exception the exception
      */
@@ -144,7 +146,7 @@ public class CtModel {
 
 
     /**
-     * Save file.
+     * Save file into the same file.
      *
      * @throws Exception the exception
      */
