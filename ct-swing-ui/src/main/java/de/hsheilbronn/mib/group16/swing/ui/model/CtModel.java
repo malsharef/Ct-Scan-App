@@ -11,7 +11,6 @@ import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferUShort;
 import java.io.File;
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -52,9 +51,10 @@ public class CtModel {
     /**
      * Opens a file chooser dialog to load patient data files for the CT application.
      * The method supports ct or bin/txt as input formats
-     *
+     * <p>
      * After reading the files the data fields are updated with the corresponding data and the
      * image is loaded in.
+     *
      * @throws IllegalArgumentException if the user selects an invalid combination of files. The error gets logged.
      */
     public void loadFile() throws Exception {
@@ -80,6 +80,8 @@ public class CtModel {
                 updateFields();
                 ctUI.showImage(createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
                 fileOpened = 1;
+                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully loaded " + fileName + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully loaded " + fileName + ".");
 
             } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
                 Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
@@ -91,9 +93,12 @@ public class CtModel {
                 m1Reader.read(removeFileEnding(Objects.requireNonNull(binFilePath)));
                 updateFields();
                 ctUI.showImage(createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
+                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully loaded " + txtFilePath + " and " + binFilePath + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully loaded " + txtFilePath + " and " + binFilePath + ".");
 
             } else {
-                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Wrong file chosen");
+                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't load " + fileName + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Couldn't load " + fileName + ".");
                 throw new IllegalArgumentException(labels.getString("fileError"));
 
             }
@@ -130,17 +135,21 @@ public class CtModel {
             if (chooser.getFileFilter() == ctFilter) {
                 Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
                 m1Writer.write(editedPatient, removeFileEnding(file));
+                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + file.getName() + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + file.getName() + ".");
             } else if (chooser.getFileFilter() == binTxtFilter) {
                 Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
                 m2Writer.write(editedPatient, removeFileEnding(file));
+                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + removeFileEnding(file) + ".txt and " + removeFileEnding(file) + ".bin.");
+                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + removeFileEnding(file) + ".txt and " + removeFileEnding(file) + ".bin.");
             } else {
                 JOptionPane.showMessageDialog(ctUI.getFrame(),
                         labels.getString("fileEnding"),
                         labels.getString("error"),
                         JOptionPane.ERROR_MESSAGE);
+                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't save " + file.getName() + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Couldn't save " + file.getName() + ".");
             }
-
-
         }
     }
 
@@ -156,10 +165,13 @@ public class CtModel {
         if (fileOpened == 1) {
             Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
             m1writer.write(editedPatient, currentFileName);
-
+            LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
+            LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
         } else if (fileOpened == 2) {
             Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
             m2writer.write(editedPatient, currentFileName);
+            LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
+            LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
         }
     }
 
