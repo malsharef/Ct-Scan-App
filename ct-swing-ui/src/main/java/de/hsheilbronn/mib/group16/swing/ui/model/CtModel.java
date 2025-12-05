@@ -62,8 +62,8 @@ public class CtModel {
         JFileChooser chooser = new JFileChooser();
         chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
         chooser.setMultiSelectionEnabled(true);
-        FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 2 (*.ct)", "ct");
-        FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 1 (*.txt, *.bin)", "txt", "bin");
+        FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 1 (*.ct)", "ct");
+        FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 2 (*.txt, *.bin)", "txt", "bin");
         chooser.addChoosableFileFilter(ctFilter);
         chooser.addChoosableFileFilter(binTxtFilter);
 
@@ -123,8 +123,8 @@ public class CtModel {
         chooser.setCurrentDirectory(new File(System.getProperty("user.dir")));
 
 
-        FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 2 (*.ct)", "ct");
-        FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 1 (*.txt, *.bin)", "txt", "bin");
+        FileNameExtensionFilter ctFilter = new FileNameExtensionFilter("Musterstadt 1 (*.ct)", "ct");
+        FileNameExtensionFilter binTxtFilter = new FileNameExtensionFilter("Musterstadt 2 (*.txt, *.bin)", "txt", "bin");
         chooser.addChoosableFileFilter(ctFilter);
         chooser.addChoosableFileFilter(binTxtFilter);
         chooser.setFileFilter(ctFilter);
