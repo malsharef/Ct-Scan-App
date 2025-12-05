@@ -164,12 +164,12 @@ public class CtModel {
 
         if (fileOpened == 1) {
             Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
-            m1writer.write(editedPatient, currentFileName);
+            m1writer.write(editedPatient, removeFileEnding(new File(currentFileName)));
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
             LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
         } else if (fileOpened == 2) {
             Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
-            m2writer.write(editedPatient, currentFileName);
+            m2writer.write(editedPatient, removeFileEnding(new File(currentFileName)));
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
             LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
         }
@@ -238,10 +238,11 @@ public class CtModel {
     }
 
     /**
-     * Create slice buffered image.
+     * Creates a slice buffered image in the specified view at the given index.
      *
-     * @param viewChoice the view choice
-     * @param index      the index
+     *
+     * @param viewChoice Frontal, Sagittal or Horizontal
+     * @param index  the index of the slice
      * @return the buffered image
      * @throws Exception the exception
      */
