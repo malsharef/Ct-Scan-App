@@ -24,6 +24,7 @@ public class CtModel {
     CtUI ctUI;
     private int fileOpened = 0;
     private String currentFileName;
+    private String currentFilePath;
     private PatientData editedPatient;
     private PatientData currentPatient;
     private final ResourceBundle labels;
@@ -70,20 +71,20 @@ public class CtModel {
         File[] selectedFiles = chooser.getSelectedFiles();
         if (result == JFileChooser.APPROVE_OPTION) {
 
-            String fileName = chooser.getSelectedFile().getAbsolutePath();
+            currentFilePath = chooser.getSelectedFile().getAbsolutePath();
             currentFileName = chooser.getSelectedFile().getName();
 
-            if (selectedFiles.length == 1 && chooser.getSelectedFile().getName().endsWith(".ct")) {
+            if (selectedFiles.length == 1 && currentFileName.endsWith(".ct")) {
                 Musterstadt2Reader m2Reader = Musterstadt2Reader.getInstance();
-                String fileNameNoEnding = fileName.replace(".ct", "");
+                String fileNameNoEnding = removeFileEnding(new File(currentFilePath));
                 currentPatient = m2Reader.read(fileNameNoEnding);
                 updateFields();
                 ctUI.showImage(createSlice((String) Objects.requireNonNull(ctUI.getViewBox().getSelectedItem()), ctUI.getSlider().getValue()));
                 fileOpened = 1;
-                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully loaded " + fileName + ".");
-                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully loaded " + fileName + ".");
+                LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully loaded " + currentFilePath + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully loaded " + currentFilePath + ".");
 
-            } else if (selectedFiles.length == 2 && (fileName.endsWith(".txt") || fileName.endsWith(".bin"))) {
+            } else if (selectedFiles.length == 2 && (currentFileName.endsWith(".txt") || currentFileName.endsWith(".bin"))) {
                 Musterstadt1Reader m1Reader = Musterstadt1Reader.getInstance();
                 File txtFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".txt");
                 File binFilePath = findFileWithXEnding(chooser.getSelectedFiles(), ".bin");
@@ -97,8 +98,8 @@ public class CtModel {
                 LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully loaded " + txtFilePath + " and " + binFilePath + ".");
 
             } else {
-                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't load " + fileName + ".");
-                LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Couldn't load " + fileName + ".");
+                LoggerFactory.getLogger("console").printLog(LogState.ERROR, "Couldn't load " + currentFilePath + ".");
+                LoggerFactory.getLogger("file").printLog(LogState.ERROR, "Couldn't load " + currentFilePath + ".");
                 throw new IllegalArgumentException(labels.getString("fileError"));
 
             }
@@ -164,7 +165,7 @@ public class CtModel {
 
         if (fileOpened == 1) {
             Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
-            m1writer.write(editedPatient, removeFileEnding(new File(currentFileName)));
+            m1writer.write(editedPatient, removeFileEnding(new File(currentFilePath)));
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
             LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
         } else if (fileOpened == 2) {
@@ -175,6 +176,10 @@ public class CtModel {
         }
     }
 
+    /**
+     * Gets edited patient from the (changed) UI fields.
+     * @return edited patient
+     */
 
     private PatientData getEditedPatient() {
         editedPatient = new PatientData();
@@ -194,6 +199,11 @@ public class CtModel {
         return editedPatient;
     }
 
+
+    /**
+     * Update fields in the UI with the current patient data.
+     * Used when loading a new patient.
+     */
     private void updateFields() {
 
         ctUI.setNameField(currentPatient.getName());
@@ -209,6 +219,12 @@ public class CtModel {
         ctUI.setWeightField(currentPatient.getWeight());
     }
 
+    /**
+     * Removes the file ending from the given file.
+     *
+     * @param file the file
+     * @return the file name as the absolute path without ending
+     */
     private String removeFileEnding(File file) {
         if (file.getName().endsWith(".txt")) {
 
