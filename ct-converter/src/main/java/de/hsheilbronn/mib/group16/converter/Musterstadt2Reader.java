@@ -9,7 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 /**
- * Class that reads data formats of Musterstadt 2 hospital (.bin/.txt files)
+ * Class that reads data formats of Musterstadt 2 hospital ( reads .ct files)
  */
 public class Musterstadt2Reader implements Reader {
     private static Musterstadt2Reader instance;

@@ -10,7 +10,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 /**
- * Class that writes a file in Musterstadt 1 format (.ct).
+ * Class that writes a file in Musterstadt 1 format (writes .ct).
  */
 public class Musterstadt1Writer implements Writer {
     private static Musterstadt1Writer instance;

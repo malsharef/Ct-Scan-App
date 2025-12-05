@@ -8,7 +8,7 @@ import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 import java.io.*;
 
 /**
- * Class that writes a file in Musterstadt 2 format (.txt and .bin).
+ * Class that writes a file in Musterstadt 2 format (writes .txt and .bin).
  */
 public class Musterstadt2Writer implements Writer {
     private static Musterstadt2Writer instance;
