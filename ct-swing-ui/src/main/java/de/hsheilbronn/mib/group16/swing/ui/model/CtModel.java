@@ -177,7 +177,7 @@ public class CtModel {
     }
 
     /**
-     * Gets edited patient from the (changed) UI fields.
+     * Helper method that gets edited patient from the (changed) UI fields.
      * @return edited patient
      */
 
@@ -201,7 +201,7 @@ public class CtModel {
 
 
     /**
-     * Update fields in the UI with the current patient data.
+     * Helper method to update fields in the UI with the current patient data.
      * Used when loading a new patient.
      */
     private void updateFields() {
@@ -220,7 +220,7 @@ public class CtModel {
     }
 
     /**
-     * Removes the file ending from the given file.
+     * Helper method that removes the file ending from the given file.
      *
      * @param file the file
      * @return the file name as the absolute path without ending
@@ -241,7 +241,13 @@ public class CtModel {
         return file.getAbsolutePath();
     }
 
-
+/**
+     * Helper method that finds a file with the specified ending in the given array of files.
+     *
+     * @param files     the files
+     * @param extension the extension (e.g., ".txt", ".bin")
+     * @return the file with the specified ending, or null if not found
+     */
     private File findFileWithXEnding(File[] files, String extension) {
         extension = extension.toLowerCase();
 
