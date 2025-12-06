@@ -136,11 +136,13 @@ public class CtModel {
             if (chooser.getFileFilter() == ctFilter) {
                 Musterstadt1Writer m1Writer = Musterstadt1Writer.getInstance();
                 m1Writer.write(editedPatient, removeFileEnding(file));
+                currentPatient = editedPatient;
                 LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + file.getName() + ".");
                 LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + file.getName() + ".");
             } else if (chooser.getFileFilter() == binTxtFilter) {
                 Musterstadt2Writer m2Writer = Musterstadt2Writer.getInstance();
                 m2Writer.write(editedPatient, removeFileEnding(file));
+                currentPatient = editedPatient;
                 LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + removeFileEnding(file) + ".txt and " + removeFileEnding(file) + ".bin.");
                 LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + removeFileEnding(file) + ".txt and " + removeFileEnding(file) + ".bin.");
             } else {
@@ -166,11 +168,13 @@ public class CtModel {
         if (fileOpened == 1) {
             Musterstadt1Writer m1writer = Musterstadt1Writer.getInstance();
             m1writer.write(editedPatient, removeFileEnding(new File(currentFilePath)));
+            currentPatient = editedPatient;
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
             LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".");
         } else if (fileOpened == 2) {
             Musterstadt2Writer m2writer = Musterstadt2Writer.getInstance();
             m2writer.write(editedPatient, removeFileEnding(new File(currentFileName)));
+            currentPatient = editedPatient;
             LoggerFactory.getLogger("console").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
             LoggerFactory.getLogger("file").printLog(LogState.INFO, "Successfully saved " + currentFileName + ".txt and " + currentFileName + ".bin.");
         }
