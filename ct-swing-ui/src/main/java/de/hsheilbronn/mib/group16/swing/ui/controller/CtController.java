@@ -12,8 +12,8 @@ import java.util.ResourceBundle;
  * The {@code CtController} class assigns functions to the UI using listeners.
  */
 public class CtController {
-    CtUI ctUI;
-    CtModel ctModel;
+    private final CtUI ctUI;
+    private final CtModel ctModel;
     private ResourceBundle labels;
 
 

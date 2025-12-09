@@ -21,7 +21,7 @@ import java.util.ResourceBundle;
  * and image slice generation
  */
 public class CtModel {
-    CtUI ctUI;
+    private final CtUI ctUI;
     private int fileOpened = 0;
     private String currentFileName;
     private String currentFilePath;
