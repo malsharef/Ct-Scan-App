@@ -3,6 +3,8 @@ package de.hsheilbronn.mib.group16.logger;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import de.hsheilbronn.mib.group16.api.Logger;
+import de.hsheilbronn.mib.group16.api.LogState;
 
 /**
  * Class that enables printing Log Messages into a file (log.txt)

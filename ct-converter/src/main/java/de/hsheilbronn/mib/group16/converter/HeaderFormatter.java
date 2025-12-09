@@ -1,6 +1,7 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.logger.LogState;
+import de.hsheilbronn.mib.group16.api.LogState;
+import de.hsheilbronn.mib.group16.api.Patient;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.BufferedReader;
@@ -26,7 +27,7 @@ public class HeaderFormatter {
      * @return the patient data stored in a {@link PatientData} object
      * @throws IOException if anything goes wrong while reading
      */
-    public static PatientData readHeader(BufferedReader reader, PatientData patient) throws IOException {
+    public static Patient readHeader(BufferedReader reader, Patient patient) throws IOException {
         String line;
 
         while ((line = reader.readLine()) != null) {
@@ -89,7 +90,7 @@ public class HeaderFormatter {
      * @param patient instance of PatientData (where data is stored in)
      * @throws IOException in case anything goes wrong while writing
      */
-    public static void writeHeader(BufferedWriter writer, PatientData patient) throws IOException {
+    public static void writeHeader(BufferedWriter writer, Patient patient) throws IOException {
         writer.write(patient.toString());
     }
 }

@@ -2,6 +2,7 @@ package de.hsheilbronn.mib.group16.logger;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import de.hsheilbronn.mib.group16.api.LogState;
 
 /**
  * Abstract class with function to create the log date and time as well as the class path it was called from.

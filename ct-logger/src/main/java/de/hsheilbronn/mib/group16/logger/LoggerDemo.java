@@ -1,5 +1,7 @@
 package de.hsheilbronn.mib.group16.logger;
 
+import de.hsheilbronn.mib.group16.api.LogState;
+
 public class LoggerDemo {
     public static void main(String[] args) {
         // Testing Error Logger

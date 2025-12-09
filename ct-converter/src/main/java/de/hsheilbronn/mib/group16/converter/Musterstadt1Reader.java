@@ -1,12 +1,13 @@
 package de.hsheilbronn.mib.group16.converter;
 
-import de.hsheilbronn.mib.group16.logger.LogState;
+import de.hsheilbronn.mib.group16.api.Reader;
+import de.hsheilbronn.mib.group16.api.LogState;
 import de.hsheilbronn.mib.group16.logger.LoggerFactory;
 
 import java.io.*;
 
 /**
- * Class that reads data formats of Musterstadt 1 hospital (.txt and .bin files)
+ * Class that reads data formats of Musterstadt 1 hospital (reads .txt and .bin files)
  */
 public class Musterstadt1Reader implements Reader {
     private static Musterstadt1Reader instance;

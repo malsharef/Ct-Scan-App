@@ -1,9 +1,11 @@
 package de.hsheilbronn.mib.group16.converter;
 
+import de.hsheilbronn.mib.group16.api.Patient;
+
 /**
  * Class that stores information from .ct, .txt and .bin files
  */
-public class PatientData {
+public class PatientData implements Patient {
     private String name;
     private String birthdate;
     private int weight;
@@ -20,6 +22,9 @@ public class PatientData {
     }
 
     public void setName(String name) {
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
         this.name = name;
     }
 
@@ -28,6 +33,9 @@ public class PatientData {
     }
 
     public void setBirthdate(String birthdate) {
+        if (birthdate.isEmpty()) {
+            throw new IllegalArgumentException("Birthdate cannot be empty");
+        }
         this.birthdate = birthdate;
     }
 
@@ -68,6 +76,9 @@ public class PatientData {
     }
 
     public void setId(String id) {
+        if (id.isEmpty()) {
+            throw new IllegalArgumentException("Id cannot be empty");
+        }
         this.id = id;
     }
 
@@ -106,12 +117,15 @@ public class PatientData {
     }
 
     public short[][][] getValues() {
-
         return values;
     }
 
     public void setValues(short[][][] values) {
         this.values = values;
+    }
+
+    public short getValue(int x, int y, int z) {
+        return values[z][y][x];
     }
 
     /**

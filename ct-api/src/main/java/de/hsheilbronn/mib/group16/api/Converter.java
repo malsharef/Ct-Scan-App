@@ -1,7 +1,7 @@
-package de.hsheilbronn.mib.group16.converter;
+package de.hsheilbronn.mib.group16.api;
 
 /**
- * interface for {@link DefaultConverter}
+ * interface for DefaultConverter
  */
 public interface Converter {
     /**
