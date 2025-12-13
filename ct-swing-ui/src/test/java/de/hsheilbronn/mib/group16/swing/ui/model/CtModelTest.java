@@ -44,4 +44,26 @@ class CtModelTest {
         assertTrue(result.endsWith("data"));
     }
 
+    @Test
+    void testSwitchLocale() {
+        assertDoesNotThrow(() -> {
+            model.setLocale(Locale.GERMANY);
+            model.setLocale(Locale.US);
+        });
+    }
+
+    @Test
+    void testSaveFileThrowsException() {
+        assertThrows(Exception.class, () -> {
+            model.saveFile();
+        });
+    }
+
+    @Test
+    void testSaveAsFileThrowsException() {
+        assertThrows(Exception.class, () -> {
+            model.saveAsFile();
+        });
+    }
+
 }
