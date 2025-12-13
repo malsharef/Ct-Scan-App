@@ -1,4 +1,5 @@
-import de.hsheilbronn.mib.group16.swing.ui.model.DateUtil;
+package de.hsheilbronn.mib.group16.swing.ui.model;
+
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
