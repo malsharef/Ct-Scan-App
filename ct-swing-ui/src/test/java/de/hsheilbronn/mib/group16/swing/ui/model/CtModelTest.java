@@ -9,6 +9,9 @@ import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Testing CTModel class.
+ */
 class CtModelTest {
 
     private CtModel model;
@@ -19,6 +22,9 @@ class CtModelTest {
     }
 
 
+    /**
+     * Test create slice throws exception without patient.
+     */
     @Test
     void testCreateSliceThrowsExceptionWithoutPatient() {
         assertThrows(Exception.class, () -> {
@@ -26,6 +32,11 @@ class CtModelTest {
         });
     }
 
+    /**
+     * Tests removing file ending ct.
+     *
+     * @throws Exception the exception
+     */
     @Test
     void testRemoveFileEndingCt() throws Exception {
         Method m = CtModel.class.getDeclaredMethod("removeFileEnding", File.class);
@@ -35,6 +46,11 @@ class CtModelTest {
         assertTrue(result.endsWith("test"));
     }
 
+    /**
+     * Tests removing file ending txt.
+     *
+     * @throws Exception the exception
+     */
     @Test
     void testRemoveFileEndingTxt() throws Exception {
         Method m = CtModel.class.getDeclaredMethod("removeFileEnding", File.class);
@@ -44,6 +60,9 @@ class CtModelTest {
         assertTrue(result.endsWith("data"));
     }
 
+    /**
+     * Tests switching the locale.
+     */
     @Test
     void testSwitchLocale() {
         assertDoesNotThrow(() -> {
@@ -52,6 +71,9 @@ class CtModelTest {
         });
     }
 
+    /**
+     * Tests save file throws exception.
+     */
     @Test
     void testSaveFileThrowsException() {
         assertThrows(Exception.class, () -> {
@@ -59,6 +81,9 @@ class CtModelTest {
         });
     }
 
+    /**
+     * Tests save as file throws exception.
+     */
     @Test
     void testSaveAsFileThrowsException() {
         assertThrows(Exception.class, () -> {
