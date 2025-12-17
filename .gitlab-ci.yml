@@ -41,7 +41,7 @@ package-job:      # This job runs in the packaging stage.
   artifacts:
     when: on_success
     paths:
-      - "**/target/*.jar"
+      - "ct-runtime/target/ct-runtime-1.0-SNAPSHOT-shaded.jar"
       - "**/target/classes/"
       - "**/target/*-sources.jar"
       - "**/target/*-javadoc.jar"
