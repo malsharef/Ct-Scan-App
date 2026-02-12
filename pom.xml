@@ -77,6 +77,29 @@
                 </executions>
             </plugin>
 
+            <!--
+Source - https://stackoverflow.com/a/9689877
+Posted by Olivier Refalo, modified by community. See post 'Timeline' for change history
+Retrieved 2026-02-12, License - CC BY-SA 4.0
+-->
+
+                    <plugin>
+                        <!-- Build an executable JAR -->
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jar-plugin</artifactId>
+                        <version>3.3.0</version>
+                        <configuration>
+                            <archive>
+                                <manifest>
+                                    <addClasspath>true</addClasspath>
+                                    <classpathPrefix>lib/</classpathPrefix>
+                                    <mainClass>de.hsheilbronn.mib.group16.runtime.Main</mainClass>
+                                </manifest>
+                            </archive>
+                        </configuration>
+                    </plugin>
+
+
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
