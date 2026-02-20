@@ -3,7 +3,7 @@ ctviewer_group16
 
 Project overview
 ----------------
-ctviewer_group16 is a Java multi-module Maven project created at Hochschule Heilbronn for processing and visualizing CT data. The project is modular and aims to provide conversion utilities, logging support, a Swing-based desktop UI, runtime startup logic, and shared API types.
+ctviewer is a Java multi-module Maven project created at Hochschule Heilbronn for processing and visualizing CT data. The project is modular and aims to provide conversion utilities, logging support, a Swing-based desktop UI, runtime startup logic, and shared API types.
 
 Modules
 -------
@@ -99,35 +99,10 @@ mvn -pl ct-api javadoc:javadoc
 
 Generated documentation appears under `**/target/site/apidocs` for each module.
 
-Contributing & Development
---------------------------
-- Follow existing code style and package layout.
-- Provide JavaDoc for public classes and methods where appropriate.
-- Write unit tests (JUnit 5). Mockito is not used in current tests.
-- Run `mvn clean package` and `mvn test` locally before committing.
-
-Developer pre-PR checklist
---------------------------
-- [ ] Code compiles: `mvn clean package`.
-- [ ] All unit tests pass: `mvn test`.
-- [ ] Public classes and methods have JavaDoc where needed.
-- [ ] No secrets or sensitive information are committed.
-- [ ] PR description clearly explains the change and any migration steps.
-
 Troubleshooting (common issues)
 -------------------------------
 - Wrong Java version: run `java -version` and ensure Java 17 is active.
 - Missing dependencies: run `mvn -U clean package` to refresh snapshots.
 - GUI does not appear in Docker: Swing requires a display. Use X11 forwarding or run the app on the host for GUI testing.
 
-License & contact
-------------------
-License: MIT (placeholder — update as needed)
 
-If you have questions or find issues, please open an issue in this repository or contact the maintainers listed in the POM.
-
-Further notes
--------------
-This README provides a practical starting point. If you want, I can also add a `CONTRIBUTING.md`, PR template, or a short developer onboarding guide. If you prefer a different Java target or specific license, tell me and I will update the README accordingly.
-
-Good luck and happy coding!
